@@ -61,10 +61,10 @@ const ClaritySprint = () => {
               </div>
 
               <Link
-                to="/booking?type=strategy"
+                to="/booking?type=clarity-sprint"
                 className="inline-flex items-center gap-3 bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-8 py-4 rounded-xl transition-all duration-200 hover:scale-105 hover:shadow-xl hover:shadow-emerald-900/40"
               >
-                Book Your Clarity Sprint <ArrowRight size={18} />
+                Book a Clarity Sprint Discovery Call <ArrowRight size={18} className="shrink-0" />
               </Link>
             </div>
 

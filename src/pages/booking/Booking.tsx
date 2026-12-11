@@ -115,6 +115,20 @@ const MEETING_TYPES: MeetingTypeConfig[] = [
     feeNote: 'Complimentary — no commitment required.',
     durationMinutes: 30,
   },
+  {
+    key: 'clarity-sprint',
+    title: 'Clarity Sprint Discovery Call',
+    tagline: 'Discuss your business challenge and see if the Sprint fits',
+    description: "Tell me what's not working or what you'd like to build. We'll decide whether a Business Clarity Sprint is the right next step.",
+    icon: <HelpCircle className="w-5 h-5" />,
+    colorClass: 'text-emerald-600',
+    bgClass: 'bg-emerald-50 border-emerald-200',
+    subject: 'Business Clarity Sprint Discovery Call',
+    whatToBring: ['One process or product challenge you want to improve', 'What a good outcome would look like'],
+    fee: null,
+    feeNote: 'This 30-minute discovery call is free. The one-week Business Clarity Sprint is a separate paid engagement.',
+    durationMinutes: 30,
+  },
 ];
 
 const MONTH_NAMES = ['January','February','March','April','May','June','July','August','September','October','November','December'];
