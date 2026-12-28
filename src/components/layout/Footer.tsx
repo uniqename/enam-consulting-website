@@ -7,11 +7,7 @@ const Footer = () => {
   const navigate = useNavigate();
 
   const handleScrollTo = (id: string) => {
-    navigate('/');
-    setTimeout(() => {
-        const element = document.getElementById(id);
-        if (element) element.scrollIntoView({ behavior: 'smooth' });
-    }, 100);
+    navigate('/#'+id);
   };
 
   return (
@@ -23,14 +19,13 @@ const Footer = () => {
           <div className="space-y-4">
             <Link to="/">
               <img
-                src="/assets/images/doxa-logo-horizontal.svg"
+                src="/assets/images/doxa-convergence-lockup.svg"
                 alt="Doxa & Co"
-                className="h-8 w-auto"
+                className="h-16 w-auto"
               />
             </Link>
             <p className="text-gray-500 text-sm leading-relaxed">
-              Bridging the gap between Enterprise Rigor and Startup Agility. 
-              We build production-ready software and optimize GRC platforms for growth.
+              Business growth solutions grounded in thoughtful strategy, practical technology and specialized enterprise expertise.
             </p>
             <div className="flex gap-4 pt-2">
               <a href="https://www.linkedin.com/company/doxaandco/" target="_blank" rel="noopener noreferrer" className="p-2 rounded-full bg-gray-50 hover:bg-emerald-50 text-gray-500 hover:text-emerald-600 transition-colors" aria-label="LinkedIn">
@@ -55,8 +50,11 @@ const Footer = () => {
                 <button type="button" onClick={() => handleScrollTo('portfolio')} className="text-gray-500 hover:text-emerald-600 transition-colors cursor-pointer">Case Studies</button>
               </li>
               <li>
-                <button type="button" onClick={() => handleScrollTo('services')} className="text-gray-500 hover:text-emerald-600 transition-colors cursor-pointer">Services</button>
+                <button type="button" onClick={() => handleScrollTo('services')} className="text-gray-500 hover:text-emerald-600 transition-colors cursor-pointer">Business Growth Solutions</button>
               </li>
+              <li><button type="button" onClick={() => handleScrollTo('enterprise-advisory')} className="text-gray-500 hover:text-emerald-600 transition-colors cursor-pointer">Enterprise &amp; Advisory</button></li>
+              <li><Link to="/public-sector" className="text-gray-500 hover:text-emerald-600 transition-colors">Public Sector</Link></li>
+              <li><Link to="/journal" className="text-gray-500 hover:text-emerald-600 transition-colors">Doxa Journal</Link></li>
               <li>
                 <Link to="/booking" className="text-gray-500 hover:text-emerald-600 transition-colors cursor-pointer">Book Consultation</Link>
               </li>

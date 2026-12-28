@@ -46,10 +46,10 @@
 
   <!-- Credential pills -->
   <rect x="112" y="248" width="108" height="32" rx="16" fill="rgba(5,150,105,0.2)" stroke="rgba(5,150,105,0.4)" stroke-width="1"/>
-  <text x="166" y="269" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#10b981" text-anchor="middle" font-weight="600">PMP®</text>
+  <text x="166" y="269" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#10b981" text-anchor="middle" font-weight="600">GRC</text>
 
   <rect x="232" y="248" width="144" height="32" rx="16" fill="rgba(5,150,105,0.2)" stroke="rgba(5,150,105,0.4)" stroke-width="1"/>
-  <text x="304" y="269" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#10b981" text-anchor="middle" font-weight="600">Scrum Master</text>
+  <text x="304" y="269" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#10b981" text-anchor="middle" font-weight="600">Agile Delivery</text>
 
   <rect x="388" y="248" width="176" height="32" rx="16" fill="rgba(5,150,105,0.2)" stroke="rgba(5,150,105,0.4)" stroke-width="1"/>
   <text x="476" y="269" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#10b981" text-anchor="middle" font-weight="600">MS Data Science</text>
@@ -65,7 +65,7 @@
   <text x="980" y="178" font-family="'Helvetica Neue', Arial, sans-serif" font-size="15" fill="rgba(255,255,255,0.5)" letter-spacing="1">YEARS EXPERIENCE</text>
 
   <text x="1200" y="148" font-family="Georgia, serif" font-size="56" font-weight="bold" fill="#ffffff">3</text>
-  <text x="1200" y="178" font-family="'Helvetica Neue', Arial, sans-serif" font-size="15" fill="rgba(255,255,255,0.5)" letter-spacing="1">PRODUCTS SHIPPED 0→1</text>
+  <text x="1200" y="178" font-family="'Helvetica Neue', Arial, sans-serif" font-size="15" fill="rgba(255,255,255,0.5)" letter-spacing="1">PRODUCTS BUILT 0→1</text>
 
   <text x="980" y="254" font-family="Georgia, serif" font-size="56" font-weight="bold" fill="#ffffff">500+</text>
   <text x="980" y="284" font-family="'Helvetica Neue', Arial, sans-serif" font-size="15" fill="rgba(255,255,255,0.5)" letter-spacing="1">SPRINTS FACILITATED</text>

@@ -3,6 +3,11 @@ import { motion } from 'framer-motion';
 import { Send, CheckCircle2 } from 'lucide-react';
 
 const services = [
+  'Business Strategy & Growth',
+  'Website & Digital Solutions',
+  'Business Automation',
+  'Creative & Communication',
+  'Business Clarity Session',
   'Enterprise GRC Consulting',
   'MVP Development',
   'Fractional Product Owner',
@@ -54,7 +59,7 @@ const Contact = () => {
       <div className="w-full px-6 lg:px-16 max-w-3xl mx-auto">
 
         <div className="text-center mb-14">
-          <h2 className="text-4xl lg:text-5xl font-bold text-stone-900 mb-4">Get in Touch</h2>
+          <h2 className="doxa-display text-5xl lg:text-6xl text-stone-900 mb-4">Let’s talk about your next business challenge</h2>
           <p className="text-stone-500 text-lg">
             Tell me what you're working on. I'll respond within one business day.
           </p>

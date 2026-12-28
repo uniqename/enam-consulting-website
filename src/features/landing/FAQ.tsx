@@ -44,7 +44,7 @@ const FAQ = () => {
     <section className="py-24 bg-stone-50 border-t border-stone-100 w-full">
       <div className="w-full px-6 lg:px-16">
         <div className="max-w-3xl mx-auto">
-          <h2 className="text-4xl font-bold text-stone-900 mb-4 text-center">Common Questions</h2>
+          <h2 className="doxa-display text-5xl lg:text-6xl text-stone-900 mb-4 text-center">Common Questions</h2>
           <p className="text-stone-500 text-center mb-12">Things people usually ask before reaching out.</p>
 
           <div className="space-y-3">

@@ -27,11 +27,11 @@ export const educationData = [
   }
 ];
 
-export const certifications = [
-  "Project Management Professional (PMP)",
-  "Certified Scrum Master (CSM) / Agile Certified Practitioner",
-  "Business Analysis Certification",
-  "RSA Archer Certified Professional"
+export const professionalStrengths = [
+  "Enterprise product leadership",
+  "Agile and Scrum delivery",
+  "Business requirements and process improvement",
+  "GRC and Archer platform implementation"
 ];
 
 export const competencies = [
@@ -41,7 +41,7 @@ export const competencies = [
     skills: [
       "Project Leadership & Team Management",
       "Product Lifecycle Management",
-      "Agile/Scrum Methodology (Certified Scrum Master)",
+      "Agile/Scrum Methodology",
       "Sprint Planning & Backlog Management",
       "Roadmap Development & Prioritization",
       "Stakeholder Management & Communication",

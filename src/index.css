@@ -108,3 +108,27 @@ button:focus-visible {
     background-color: #f9f9f9;
   }
 } */
+
+/* Doxa 2027 editorial layer: self-hosted fonts and approved brand palette.
+   Existing portal/tool typography and layouts continue to use their own styles. */
+@font-face { font-family: "Cormorant Garamond"; src: url("/assets/fonts/cormorant-garamond-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Cormorant Garamond"; src: url("/assets/fonts/cormorant-garamond-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Cormorant Garamond"; src: url("/assets/fonts/cormorant-garamond-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Cormorant Garamond"; src: url("/assets/fonts/cormorant-garamond-latin-400-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Doxa Inter"; src: url("/assets/fonts/inter-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Doxa Inter"; src: url("/assets/fonts/inter-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Doxa Inter"; src: url("/assets/fonts/inter-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Doxa Inter"; src: url("/assets/fonts/inter-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+.doxa-marketing { font-family: "Doxa Inter", Inter, system-ui, sans-serif; }
+.doxa-display { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 500; }
+.doxa-section { width:100%; max-width: 1500px; margin-inline:auto; padding-inline:clamp(1.5rem, 5vw, 5rem); }
+.doxa-eyebrow { font-size:.72rem; letter-spacing:.17em; font-weight:600; text-transform:uppercase; line-height:1.5; }
+.doxa-primary,.doxa-secondary { display:inline-flex; align-items:center; justify-content:center; gap:.65rem; padding:.95rem 1.35rem; font-size:.9rem; font-weight:600; border:1px solid #1C1917; transition:background .18s,color .18s; }
+.doxa-primary { background:#1C1917; color:#FAFAF9; }
+.doxa-primary:hover { background:#047857; border-color:#047857; }
+.doxa-secondary { background:transparent; color:#1C1917; }
+.doxa-secondary:hover { background:#F0EDE8; }
+.doxa-text-link { display:inline-flex; align-items:center; gap:.45rem; color:#047857; font-weight:600; font-size:.9rem; width:fit-content; }
+.doxa-text-link:hover { text-decoration:underline; text-underline-offset:4px; }
+.doxa-marketing section[id] { scroll-margin-top:96px; }
+.doxa-marketing a:focus-visible, .doxa-marketing button:focus-visible { outline:2px solid #A07830; outline-offset:4px; }

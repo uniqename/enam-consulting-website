@@ -4,15 +4,16 @@ import { LineChart, Smartphone, ShieldCheck, CheckCircle2, ArrowRight, Code2, Bo
 
 const Services = () => {
   return (
-    <section id="services" className="py-24 bg-white w-full">
+    <section id="enterprise-service-details" className="py-24 bg-white w-full">
       <div className="w-full px-6 lg:px-16">
         <div className="text-center max-w-3xl mx-auto mb-20">
-          <h2 className="text-4xl lg:text-5xl font-bold text-stone-900 mb-6">Strategic Consulting Services</h2>
+          <p className="doxa-eyebrow text-[#A07830] mb-4">Our specialized expertise · Enterprise &amp; Advisory</p><h2 className="doxa-display text-5xl lg:text-7xl tracking-tight leading-[0.98] text-stone-900 mb-6">Enterprise experience. Meaningful impact.</h2>
           <p className="text-stone-600 text-xl">
-            Built on 10+ years of Fortune 500 delivery. Calibrated for organizations that can't afford to get it wrong.
+            Our background in enterprise product leadership, governance, risk and compliance brings depth and discipline to the solutions we deliver.
           </p>
         </div>
 
+        <div className="flex flex-wrap justify-center gap-x-6 gap-y-3 text-sm text-stone-600 border-y border-stone-200 py-5 mb-10">{["Product ownership","Enterprise GRC","Financial services","AI governance","Data & analytics","Fractional leadership"].map(s => <span key={s}>{s}</span>)}</div>
         {/* Top 3 services */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 xl:gap-12 mb-8">
           <motion.div whileHover={{ y: -5 }} className="flex flex-col p-10 rounded-3xl bg-stone-50 border border-stone-100 hover:border-emerald-200 hover:shadow-xl transition-all">
@@ -84,10 +85,7 @@ const Services = () => {
             <Bot size={320} />
           </div>
 
-          {/* NEW badge */}
-          <span className="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-700 text-xs font-bold tracking-wider uppercase mb-6">
-            New Service
-          </span>
+
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
 
@@ -101,15 +99,15 @@ const Services = () => {
                 <p className="text-amber-700 text-sm font-bold mb-4">Audit from $3,500 · Build from $8,000 · Retainer from $5,500/mo</p>
               </div>
               <p className="text-stone-600 leading-relaxed text-lg">
-                78% of businesses say AI is a priority — but only 23% have ever done a formal assessment. Most consultants hand you a strategy deck and leave. I assess, then <em>build the actual solution</em> — no handoff gap, no tools your team won't use.
+                We assess your processes, data readiness and governance needs before building practical solutions. Our objective is technology that your team can use, oversee and improve.
               </p>
 
               {/* Competitive edge callouts */}
               <div className="space-y-2.5">
                 {[
-                  { label: 'Assessment + Implementation', sub: 'Most firms do one or the other. I do both.' },
-                  { label: 'GRC & Compliance Depth', sub: '10+ years Fortune 500 banking — I catch regulatory risk AI consultants miss.' },
-                  { label: 'Startup-ready pricing', sub: 'Big Four charges $35k–$100k. My entry point is $3,500.' },
+                  { label: 'Assessment + Implementation', sub: 'Strategy and practical implementation in one engagement.' },
+                  { label: 'GRC & Compliance Depth', sub: 'Enterprise financial services and GRC experience informs risk-aware implementation.' },
+                  { label: 'Startup-ready pricing', sub: 'Defined scope and entry points for different business needs.' },
                 ].map(edge => (
                   <div key={edge.label} className="flex items-start gap-3">
                     <TrendingUp size={15} className="text-amber-600 shrink-0 mt-0.5" />

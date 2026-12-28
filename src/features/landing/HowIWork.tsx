@@ -46,7 +46,7 @@ const HowIWork = () => {
       <div className="w-full px-6 lg:px-16">
         <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
           <div>
-            <h2 className="text-4xl font-bold text-stone-900 mb-4">How I Work</h2>
+            <h2 className="doxa-display text-5xl lg:text-6xl text-stone-900 mb-4">How I Work</h2>
             <p className="text-stone-600 text-lg max-w-xl">
               No black-box consulting. Every engagement follows the same disciplined process — adapted to your context.
             </p>

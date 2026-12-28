@@ -20,13 +20,13 @@ const ProjectCard = ({ project }: ProjectCardProps) => {
     >
       <Link to={`/work/${project.slug}`} className="group block h-full">
         <article className="h-full flex flex-col bg-white rounded-2xl overflow-hidden border border-stone-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
-          
+
           <div className="relative h-56 bg-stone-100 overflow-hidden">
-             <img 
-               src={project.image} 
-               alt={project.title} 
-               className="w-full h-full object-cover opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700"
-             />
+             {project.image ? <img
+               src={project.image}
+               alt={project.title}
+               className="w-full h-full object-contain p-6 opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700"
+             /> : <div className="h-full flex items-center justify-center px-8 text-center doxa-display text-3xl text-stone-700">{project.title}</div>}
              <div className="absolute top-4 left-4">
                <span className={`px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide shadow-sm ${
                  project.category === 'Enterprise' ? 'bg-blue-600 text-white' : 'bg-emerald-600 text-white'
@@ -43,12 +43,12 @@ const ProjectCard = ({ project }: ProjectCardProps) => {
               </h3>
               <ArrowUpRight className="text-stone-300 group-hover:text-emerald-600 transition-colors shrink-0" size={24} />
             </div>
-            
+
             <div className="flex items-center gap-2 mb-4 text-sm font-medium text-stone-500">
               <Briefcase size={14} />
               <span>{project.client}</span>
             </div>
-            
+
             <p className="text-stone-600 leading-relaxed mb-6 grow line-clamp-3">
               {project.summary}
             </p>

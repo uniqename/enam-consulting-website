@@ -1,3 +1,4 @@
+import { newEditorialProjects } from "./editorialProjects";
 export interface Project {
   id: string;
   slug: string;
@@ -369,4 +370,5 @@ export const allProjects: Project[] = [
       "Identified system functionality gaps and recommended solutions.",
     ],
   },
+  ...newEditorialProjects,
 ];
