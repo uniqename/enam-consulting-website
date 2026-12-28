@@ -3,7 +3,7 @@
  * No OAuth credentials, calendar event metadata or busy windows are returned.
  * In particular, an unavailable integration is NOT treated as an empty calendar.
  */
-import { createClient } from '@supabase/supabase-js';
+import { database, loadRefreshToken } from './lib/doxa-booking';
 
 export const OWNER_CALENDAR = 'consulting.enam@gmail.com';
 const ZONE = 'America/New_York';
@@ -67,16 +67,9 @@ async function getCalendarAccessToken() {
   const clientId = process.env.GOOGLE_CLIENT_ID;
   const clientSecret = process.env.GOOGLE_CLIENT_SECRET;
   if (!clientId || !clientSecret) throw new CalendarUnavailable('oauth_setup_required');
-  let refreshToken = process.env.GOOGLE_CALENDAR_REFRESH_TOKEN || process.env.GOOGLE_REFRESH_TOKEN;
-  if (!refreshToken) {
-    const url = process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL;
-    const key = process.env.SUPABASE_SERVICE_KEY || process.env.VITE_SUPABASE_SERVICE_KEY;
-    if (!url || !key) throw new CalendarUnavailable('calendar_connection_required');
-    const db = createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } });
-    const { data, error } = await db.from('calendar_integrations').select('refresh_token').eq('user_email', OWNER_CALENDAR).eq('calendar_email', OWNER_CALENDAR).eq('provider', 'google').eq('is_active', true).maybeSingle();
-    if (error || !data?.refresh_token) throw new CalendarUnavailable('calendar_connection_required');
-    refreshToken = data.refresh_token;
-  }
+  let refreshToken: string;
+  try { refreshToken = await loadRefreshToken(); }
+  catch { throw new CalendarUnavailable('calendar_connection_required'); }
   const result = await fetch('https://oauth2.googleapis.com/token', {
     method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
     body: new URLSearchParams({ client_id: clientId, client_secret: clientSecret, refresh_token: refreshToken!, grant_type: 'refresh_token' }),
@@ -125,7 +118,9 @@ export default async function handler(req: Request) {
     const start = easternInstant(date, '00:00').toISOString();
     const end = new Date(Date.parse(start) + 25 * 3600000).toISOString();
     const busy = await getBusy(start, end);
-    const available = freeSlots(dates, busy);
+    const { data: ledger, error } = await database().rpc('doxa_booking_busy', {p_start:start, p_end:end});
+    if (error || !Array.isArray(ledger)) throw new CalendarUnavailable('booking_ledger_unavailable');
+    const available = freeSlots(dates, [...busy,...ledger.map(row=>({start:row.start_at,end:row.end_at}))]);
     return json({ connected: true, date, timeZone: ZONE, available });
   } catch (error) {
     const code = error instanceof CalendarUnavailable ? error.code : 'calendar_unavailable';

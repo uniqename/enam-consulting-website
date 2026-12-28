@@ -1,0 +1,41 @@
+import assert from 'node:assert/strict';
+import {randomBytes} from 'node:crypto';
+import {createOAuthState,verifyOAuthState,encryptToken,decryptToken,OWNER,cookieName,CALLBACK} from '../netlify/functions/lib/doxa-booking.ts';
+import connect from '../netlify/functions/booking-google-connect.ts';
+import callback from '../netlify/functions/booking-google-callback.ts';
+process.env.DOXA_BOOKING_SECRET=randomBytes(32).toString('hex');
+process.env.GOOGLE_CLIENT_ID='mock';process.env.GOOGLE_CLIENT_SECRET='mock-secret';
+process.env.SUPABASE_URL='https://db.example.invalid';process.env.SUPABASE_SERVICE_KEY='mock-server-key';
+const token='mock-refresh-token';const encrypted=encryptToken(token);
+assert(!encrypted.includes(token));assert.equal(decryptToken(encrypted),token);
+assert.throws(()=>decryptToken(encrypted.slice(0,-5)+'abcde'));
+const {state,verifier,cookie,challenge}=createOAuthState();
+assert.equal(verifyOAuthState(cookie,state),verifier);
+assert.notEqual(challenge,verifier);assert.throws(()=>verifyOAuthState(cookie,'wrong'));assert.throws(()=>verifyOAuthState(cookie+'x',state));
+let r=await connect(new Request('https://preview.example.invalid/api/booking/google/connect'));assert.equal(r.status,403);
+r=await connect(new Request('https://doxaandco.co/api/booking/google/connect'));assert.equal(r.status,302);
+const location=new URL(r.headers.get('location'));assert.equal(location.origin,'https://accounts.google.com');
+assert.equal(location.searchParams.get('redirect_uri'),CALLBACK);assert.equal(location.searchParams.get('code_challenge_method'),'S256');assert(r.headers.get('set-cookie').includes('HttpOnly'));
+let writes=0, account='wrong@example.invalid', scope='https://www.googleapis.com/auth/calendar.events.freebusy https://www.googleapis.com/auth/calendar.events.owned';
+globalThis.fetch=async(input,init)=>{
+ const u=String(input);
+ if(u.includes('oauth2.googleapis.com/token')) return Response.json({access_token:'mock-access',refresh_token:token,scope});
+ if(u.includes('openidconnect.googleapis.com')) return Response.json({email_verified:true,email:account});
+ if(u.includes('db.example.invalid/rest/v1/doxa_booking_calendar_credentials')) {
+  writes++;
+  const data=JSON.parse(init.body);
+  const value=Array.isArray(data)?data[0]:data;
+  assert.equal(value.account,OWNER);
+  assert.notEqual(value.refresh_token_ciphertext,token);
+  assert.equal(decryptToken(value.refresh_token_ciphertext),token);
+  return new Response(null,{status:201});
+ }
+ throw Error('Unexpected mocked URL');
+};
+const request=(s=state)=>new Request(CALLBACK+'?code=mock-code&state='+s,{headers:{cookie:cookieName+'='+cookie}});
+r=await callback(request('invalid'));assert.equal(r.status,400);assert.equal(writes,0);
+r=await callback(request());assert.equal(r.status,403);assert.equal(writes,0);
+account=OWNER;scope='openid email';r=await callback(request());assert.equal(r.status,400);assert.equal(writes,0);
+scope='https://www.googleapis.com/auth/calendar.events.freebusy https://www.googleapis.com/auth/calendar.events.owned';
+r=await callback(request());assert.equal(r.status,200);assert.equal(writes,1);
+console.log('PASS: approved owner only, both approved scopes, host restriction, PKCE, state verification, encrypted storage; no live OAuth or database calls');
