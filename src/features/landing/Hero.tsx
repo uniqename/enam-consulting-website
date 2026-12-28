@@ -1,7 +1,7 @@
 import { Link } from 'react-router';
 import { ArrowUpRight } from 'lucide-react';
 import { editorialFilms } from '../../data/editorialFilms';
-import CinematicVisual, { FilmCredit } from '../../components/editorial/CinematicVisual';
+import CinematicVisual from '../../components/editorial/CinematicVisual';
 
 const Hero = () => (
   <section id="hero" className="doxa-hero relative w-full bg-[#FAFAF9] pt-24 lg:pt-32 pb-14 lg:pb-20">
@@ -31,7 +31,6 @@ const Hero = () => (
         <div className="border-b border-stone-300 flex flex-wrap justify-between gap-x-6 gap-y-2 pt-4 pb-3 text-sm text-stone-600">
           <span>Strategy / Design / Technology</span><span>Ohio · Working globally</span>
         </div>
-        <FilmCredit film={editorialFilms.arrival} className="text-stone-500 mt-2"/>
       </figure>
         <dl className="mt-0 lg:hidden border-t border-stone-300 pt-5 flex flex-wrap justify-between gap-x-4 gap-y-4 text-stone-700">
           <div><dt className="doxa-display text-2xl text-stone-900">10+ years</dt><dd className="text-xs">Enterprise delivery</dd></div>
