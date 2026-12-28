@@ -18,6 +18,7 @@ const services = [
 const Contact = () => {
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -25,30 +26,25 @@ const Contact = () => {
     const form = e.currentTarget;
     const data = new FormData(form);
 
+    setError('');
     try {
-      // Submit to Netlify Forms
-      await fetch('/', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: new URLSearchParams(data as unknown as Record<string, string>).toString(),
-      });
-
-      // Fire auto-reply emails via Resend (non-blocking — don't fail the submission if this errors)
-      fetch('/.netlify/functions/send-contact-email', {
+      if (data.get('bot-field')) return;
+      const response = await fetch('/api/send-contact-email', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          name: data.get('name') as string,
-          email: data.get('email') as string,
-          company: (data.get('company') as string) || '',
-          service: (data.get('service') as string) || 'General Inquiry',
-          message: data.get('message') as string,
+          name: data.get('name'),
+          email: data.get('email'),
+          company: data.get('company') || '',
+          service: data.get('service') || 'General Inquiry',
+          message: data.get('message'),
         }),
-      }).catch(() => {});
-
+      });
+      const result = await response.json().catch(() => null);
+      if (!response.ok || result?.ok !== true) throw new Error('Delivery not confirmed');
       setSubmitted(true);
     } catch {
-      window.location.href = `mailto:ename@doxaandco.co?subject=Inquiry from ${data.get('name')}`;
+      setError('We could not confirm delivery. Your message is still here. Please try again or email us directly below.');
     } finally {
       setLoading(false);
     }
@@ -92,20 +88,20 @@ const Contact = () => {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               <div>
-                <label className="block text-sm font-semibold text-stone-700 mb-2">Full Name *</label>
+                <label htmlFor="contact-name" className="block text-sm font-semibold text-stone-700 mb-2">Full Name *</label>
                 <input
                   type="text"
-                  name="name"
+                  id="contact-name" name="name"
                   required
                   placeholder="Jane Smith"
                   className="w-full px-4 py-3 rounded-xl border border-stone-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100 outline-none transition-all text-stone-900 placeholder:text-stone-400"
                 />
               </div>
               <div>
-                <label className="block text-sm font-semibold text-stone-700 mb-2">Email *</label>
+                <label htmlFor="contact-email" className="block text-sm font-semibold text-stone-700 mb-2">Email *</label>
                 <input
                   type="email"
-                  name="email"
+                  id="contact-email" name="email"
                   required
                   placeholder="jane@company.com"
                   className="w-full px-4 py-3 rounded-xl border border-stone-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100 outline-none transition-all text-stone-900 placeholder:text-stone-400"
@@ -115,18 +111,18 @@ const Contact = () => {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               <div>
-                <label className="block text-sm font-semibold text-stone-700 mb-2">Company</label>
+                <label htmlFor="contact-company" className="block text-sm font-semibold text-stone-700 mb-2">Company</label>
                 <input
                   type="text"
-                  name="company"
+                  id="contact-company" name="company"
                   placeholder="Acme Corp"
                   className="w-full px-4 py-3 rounded-xl border border-stone-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100 outline-none transition-all text-stone-900 placeholder:text-stone-400"
                 />
               </div>
               <div>
-                <label className="block text-sm font-semibold text-stone-700 mb-2">I'm interested in *</label>
+                <label htmlFor="contact-service" className="block text-sm font-semibold text-stone-700 mb-2">I'm interested in *</label>
                 <select
-                  name="service"
+                  id="contact-service" name="service"
                   required
                   defaultValue=""
                   title="I'm interested in"
@@ -141,9 +137,9 @@ const Contact = () => {
             </div>
 
             <div>
-              <label className="block text-sm font-semibold text-stone-700 mb-2">Message *</label>
+              <label htmlFor="contact-message" className="block text-sm font-semibold text-stone-700 mb-2">Message *</label>
               <textarea
-                name="message"
+                id="contact-message" name="message"
                 required
                 rows={5}
                 placeholder="Tell me about your project, challenge, or question..."
@@ -151,6 +147,7 @@ const Contact = () => {
               />
             </div>
 
+            {error && <p role="alert" className="text-sm text-red-800 bg-red-50 border border-red-200 rounded-xl p-4">{error}</p>}
             <button
               type="submit"
               disabled={loading}

@@ -205,7 +205,7 @@ function buildMeetingTitle(date: Date, slot: string, company: string, durationMi
   const endSlot = addMinutes(slot, durationMinutes);
   const label = company.trim() || 'Guest';
   const dateStr = `${DAY_SHORT[date.getDay()]} ${MONTH_NAMES[date.getMonth()]} ${date.getDate()}, ${date.getFullYear()}`;
-  return `Enam Egyir and ${label} @ ${dateStr} ${formatTimeShort(slot)} EDT to ${formatTimeShort(endSlot)} EDT`;
+  return `Enam Egyir and ${label} @ ${dateStr} ${formatTimeShort(slot)} ET to ${formatTimeShort(endSlot)} ET`;
 }
 
 function generateICS(params: {
@@ -215,9 +215,9 @@ function generateICS(params: {
 }): string {
   const { date, slot, title, name, email, guests, description, durationMinutes = 60 } = params;
   const [time, period] = slot.split(' ');
-  const [h] = time.split(':').map(Number);
+  const [h, m] = time.split(':').map(Number);
   const hour24 = period === 'PM' && h !== 12 ? h + 12 : period === 'AM' && h === 12 ? 0 : h;
-  const endTotalMins = hour24 * 60 + durationMinutes;
+  const endTotalMins = hour24 * 60 + m + durationMinutes;
   const endHour24 = Math.floor(endTotalMins / 60);
   const endMin24 = endTotalMins % 60;
 
@@ -225,7 +225,7 @@ function generateICS(params: {
   const y = date.getFullYear();
   const mo = pad(date.getMonth() + 1);
   const d = pad(date.getDate());
-  const dtstart = `${y}${mo}${d}T${pad(hour24)}0000`;
+  const dtstart = `${y}${mo}${d}T${pad(hour24)}${pad(m)}00`;
   const dtend   = `${y}${mo}${d}T${pad(endHour24)}${pad(endMin24)}00`;
   const dtstamp = new Date().toISOString().replace(/[-:]/g,'').split('.')[0] + 'Z';
   const uid = `${Date.now()}-enam@doxaandco.co`;
@@ -239,7 +239,7 @@ function generateICS(params: {
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
     'PRODID:-//Doxa and Co//EN',
-    'METHOD:REQUEST',
+    'METHOD:PUBLISH',
     'BEGIN:VEVENT',
     `UID:${uid}`,
     `DTSTAMP:${dtstamp}`,
@@ -250,7 +250,7 @@ function generateICS(params: {
     'LOCATION:Google Meet (link shared before the call)',
     'ORGANIZER;CN=Enam Egyir:MAILTO:ename@doxaandco.co',
     attendeeLines,
-    'STATUS:CONFIRMED',
+    'STATUS:TENTATIVE',
     'SEQUENCE:0',
     'BEGIN:VALARM',
     'TRIGGER:-PT15M',
@@ -283,6 +283,9 @@ const Booking = () => {
   const [selectedSlot, setSelectedSlot] = useState<string | null>(null);
   const [form, setForm] = useState<FormState>({ name: '', email: '', phone: '', company: '', message: '' });
   const [guests, setGuests] = useState<string[]>(['']);
+  const [submitting, setSubmitting] = useState(false);
+  const [requestSent, setRequestSent] = useState(false);
+  const [fallbackEmail, setFallbackEmail] = useState('');
   const [errors, setErrors] = useState<Partial<FormState>>({});
 
   useEffect(() => {
@@ -314,7 +317,10 @@ const Booking = () => {
   };
 
   const handleConfirm = async () => {
-    if (!validate() || !selectedDate || !selectedSlot) return;
+    if (submitting || !validate() || !selectedDate || !selectedSlot) return;
+    setSubmitting(true);
+    setRequestSent(false);
+    setFallbackEmail('');
     const validGuests = guests.filter(g => g.trim() && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(g.trim()));
     const title = meetingTitle;
     const endSlot = addMinutes(selectedSlot, selectedType.durationMinutes);
@@ -351,7 +357,7 @@ const Booking = () => {
           guestEmails: validGuests,
           meetingType: selectedType.title,
           meetingDate: dateStr,
-          meetingTime: `${selectedSlot} – ${endSlot} EDT`,
+          meetingTime: `${selectedSlot} – ${endSlot} ET`,
           agenda: form.message,
           duration: selectedType.durationMinutes,
         }),
@@ -365,7 +371,7 @@ const Booking = () => {
     const desc = [
       `Meeting: ${selectedType.title}`,
       `Date: ${dateStr}`,
-      `Time: ${selectedSlot} – ${endSlot} EDT`,
+      `Time: ${selectedSlot} – ${endSlot} ET`,
       `Duration: ${selectedType.durationMinutes} minutes`,
       ``, `Agenda:`, form.message, ``,
       `Attendee: ${form.name} <${form.email}>`,
@@ -388,7 +394,7 @@ const Booking = () => {
           company: form.company,
           meetingType: selectedType.title,
           meetingDate: dateStr,
-          meetingTime: `${selectedSlot} – ${endSlot} EDT`,
+          meetingTime: `${selectedSlot} – ${endSlot} ET`,
           fee: selectedType.fee,
         }),
       });
@@ -397,7 +403,7 @@ const Booking = () => {
         const data = await clientRes.json();
         // Store for email reference
         clarityHubLink = `https://doxaandco.co/clarityb/login?email=${encodeURIComponent(form.email)}&tempPassword=${encodeURIComponent(data.tempPassword || '')}`;
-        console.log('[booking] ClarityHub account created:', data);
+        console.log('[booking] ClarityHub account created');
       } else {
         console.warn('[booking] Failed to create ClarityHub account:', await clientRes.text());
       }
@@ -469,7 +475,7 @@ const Booking = () => {
           company:     form.company,
           meetingType: selectedType.title,
           meetingDate: dateStr,
-          meetingTime: `${selectedSlot} – ${endSlot} EDT`,
+          meetingTime: `${selectedSlot} – ${endSlot} ET`,
           agenda:      form.message,
           fee:         selectedType.fee,
           feeNote:     selectedType.feeNote,
@@ -491,10 +497,12 @@ const Booking = () => {
       const feeSection = selectedType.fee
         ? `\n\nSession Fee: ${selectedType.fee}\n${selectedType.feeNote}\nPayment details will be confirmed by Enam before the call.`
         : '';
-      const body = `Hi Enam,\n\nI'm reaching out regarding: ${selectedType.title}\n\nDate/Time: ${dateStr} at ${selectedSlot} EDT\n\nAgenda:\n${form.message}${feeSection}\n\n---\nName: ${form.name}${form.company ? `\nCompany: ${form.company}` : ''}\nEmail: ${form.email}${validGuests.length ? `\nAdditional guests: ${validGuests.join(', ')}` : ''}\n\n(Calendar invite attached)`;
-      window.open(`mailto:${to}?subject=${encodeURIComponent(title)}${ccParam}&body=${encodeURIComponent(body)}`, '_blank');
+      const body = `Hi Enam,\n\nI'm reaching out regarding: ${selectedType.title}\n\nDate/Time: ${dateStr} at ${selectedSlot} ET\n\nAgenda:\n${form.message}${feeSection}\n\n---\nName: ${form.name}${form.company ? `\nCompany: ${form.company}` : ''}\nEmail: ${form.email}${validGuests.length ? `\nAdditional guests: ${validGuests.join(', ')}` : ''}\n\n(Calendar invite attached)`;
+      setFallbackEmail(`mailto:${to}?subject=${encodeURIComponent(title)}${ccParam}&body=${encodeURIComponent(body)}`);
     }
 
+    setRequestSent(emailsSent);
+    setSubmitting(false);
     setStep('confirmed');
   };
 
@@ -511,7 +519,7 @@ const Booking = () => {
 
         <div className="text-center mb-10">
           <h1 className="text-4xl lg:text-5xl font-bold text-stone-900 mb-3">Book a Meeting</h1>
-          <p className="text-stone-500 text-lg">Google Meet · Eastern Time (EDT)</p>
+          <p className="text-stone-500 text-lg">Google Meet · Eastern Time (ET)</p>
         </div>
 
         {step !== 'confirmed' && (
@@ -569,7 +577,7 @@ const Booking = () => {
                   <div className="space-y-2 text-sm text-stone-500">
                     <div className="flex items-center gap-2"><Clock size={14} /> {selectedType.durationMinutes} minutes</div>
                     <div className="flex items-center gap-2"><Video size={14} /> Google Meet</div>
-                    <div className="flex items-center gap-2"><Calendar size={14} /> Eastern Time (EDT)</div>
+                    <div className="flex items-center gap-2"><Calendar size={14} /> Eastern Time (ET)</div>
                   </div>
                   {selectedType.fee && (
                     <div className="rounded-xl p-3 text-xs leading-relaxed bg-stone-900 text-white">
@@ -628,7 +636,7 @@ const Booking = () => {
                       );
                     })}
                   </div>
-                  {!selectedDate && <p className="text-xs text-center text-stone-400 pt-2">← Select a date to see available times</p>}
+                  {!selectedDate && <p className="text-xs text-center text-stone-400 pt-2">← Select a date to see preferred times</p>}
                 </div>
 
                 <div className="lg:col-span-4">
@@ -637,14 +645,14 @@ const Booking = () => {
                       <motion.div key={selectedDate.toDateString()} initial={{ opacity: 0, x: 10 }} animate={{ opacity: 1, x: 0 }}
                         className="bg-white rounded-2xl border border-stone-100 shadow-sm p-6 space-y-4">
                         <p className="font-semibold text-stone-800 text-sm">{DAY_SHORT[selectedDate.getDay()]}, {MONTH_NAMES[selectedDate.getMonth()]} {selectedDate.getDate()}</p>
-                        <p className="text-xs text-stone-400">Eastern Time (EDT) · {selectedType.durationMinutes} min</p>
+                        <p className="text-xs text-stone-400">Eastern Time (ET) · {selectedType.durationMinutes} min</p>
                         <div className="space-y-2">
                           {availableSlots.length === 0 ? (
                             <p className="text-sm text-stone-400 text-center py-4">No availability — try another day</p>
                           ) : availableSlots.map(slot => (
                             <button type="button" key={slot} onClick={() => setSelectedSlot(slot)}
                               className={`w-full py-2.5 px-4 rounded-xl border-2 text-sm font-semibold transition-all ${selectedSlot === slot ? 'bg-stone-900 text-white border-stone-900' : 'border-stone-200 text-stone-700 hover:border-emerald-500 hover:text-emerald-700'}`}>
-                              {slot} – {addMinutes(slot, selectedType.durationMinutes)} EDT
+                              {slot} – {addMinutes(slot, selectedType.durationMinutes)} ET
                             </button>
                           ))}
                         </div>
@@ -675,7 +683,7 @@ const Booking = () => {
                     </div>
                     <div className="space-y-2 text-sm">
                       <div className="flex items-center gap-2 text-stone-600"><Calendar size={14} className="text-stone-400" /><span className="font-medium">{DAY_SHORT[selectedDate.getDay()]}, {MONTH_NAMES[selectedDate.getMonth()]} {selectedDate.getDate()}, {selectedDate.getFullYear()}</span></div>
-                      <div className="flex items-center gap-2 text-stone-600"><Clock size={14} className="text-stone-400" /><span className="font-medium">{selectedSlot} – {addMinutes(selectedSlot, selectedType.durationMinutes)} EDT</span></div>
+                      <div className="flex items-center gap-2 text-stone-600"><Clock size={14} className="text-stone-400" /><span className="font-medium">{selectedSlot} – {addMinutes(selectedSlot, selectedType.durationMinutes)} ET</span></div>
                       <div className="flex items-center gap-2 text-stone-600"><Video size={14} className="text-stone-400" /><span>Google Meet</span></div>
                     </div>
                     <div className="border-t border-stone-100 pt-4 space-y-1.5">
@@ -746,11 +754,11 @@ const Booking = () => {
                     />
                     {errors.message && <p className="mt-1 text-xs text-red-500">{errors.message}</p>}
                   </div>
-                  <button type="button" onClick={handleConfirm}
+                  <button type="button" onClick={handleConfirm} disabled={submitting}
                     className="w-full flex items-center justify-center gap-2 bg-stone-900 hover:bg-emerald-700 text-white font-semibold px-6 py-3.5 rounded-xl transition-all duration-200 hover:scale-[1.01]">
-                    <Calendar size={16} /> Confirm Meeting
+                    <Calendar size={16} /> {submitting ? 'Submitting…' : 'Request Meeting'}
                   </button>
-                  <p className="text-xs text-stone-400 text-center">Downloads a calendar invite (.ics) and opens your email app with the meeting details.</p>
+                  <p className="text-xs text-stone-400 text-center">Select a preferred time. The meeting is subject to confirmation by Doxa & Co.</p>
                 </div>
               </div>
             </motion.div>
@@ -763,8 +771,8 @@ const Booking = () => {
                 <CheckCircle2 size={36} className="text-emerald-600" />
               </div>
               <div>
-                <h2 className="text-2xl font-bold text-stone-900 mb-2">You're all set!</h2>
-                <p className="text-stone-500">A calendar invite has been downloaded and your email app should have opened.</p>
+                <h2 className="text-2xl font-bold text-stone-900 mb-2">{requestSent ? 'Meeting request sent' : 'One more step: send your request'}</h2>
+                <p className="text-stone-500">{requestSent ? 'Your request has been sent. Doxa & Co will confirm the meeting time and next steps by email.' : 'Automatic delivery could not be confirmed. Use the email button below to send your prepared request. The preferred time is not reserved yet.'}</p>
               </div>
               {selectedType.fee && (
                 <div className="bg-amber-50 border border-amber-200 rounded-2xl px-6 py-4 text-sm text-amber-900">
@@ -788,11 +796,11 @@ const Booking = () => {
                     downloadICS(ics, 'meeting-enam-egyir.ics');
                   }}
                   className="flex-1 flex items-center justify-center gap-2 bg-stone-900 hover:bg-emerald-700 text-white font-semibold py-3 rounded-xl transition-all">
-                  <Download size={15} /> Download .ics Again
+                  <Download size={15} /> Download tentative calendar hold
                 </button>
-                <a href="mailto:ename@doxaandco.co"
+                <a href={fallbackEmail || "mailto:ename@doxaandco.co"}
                   className="flex-1 flex items-center justify-center gap-2 border-2 border-stone-200 hover:border-stone-900 text-stone-700 font-semibold py-3 rounded-xl transition-all">
-                  <Mail size={15} /> Email Directly
+                  <Mail size={15} /> {fallbackEmail ? 'Send prepared request' : 'Email Directly'}
                 </a>
               </div>
               <button type="button" onClick={() => { setStep('type'); setSelectedDate(null); setSelectedSlot(null); setForm({ name:'', email:'', phone:'', company:'', message:'' }); setGuests(['']); }}

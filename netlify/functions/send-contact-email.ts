@@ -8,6 +8,9 @@ interface ContactEmailParams {
   message: string;
 }
 
+const escapeHtml = (value: string) => value.replace(/[&<>"']/g, c =>
+  ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c] || c));
+
 function staffHtml(p: ContactEmailParams): string {
   return `<!DOCTYPE html>
 <html lang="en">
@@ -28,24 +31,24 @@ function staffHtml(p: ContactEmailParams): string {
             <table width="100%" cellpadding="0" cellspacing="0">
               <tr>
                 <td style="padding:10px 0;border-bottom:1px solid #e7e5e4;width:38%;font-size:12px;font-family:sans-serif;color:#78716c;text-transform:uppercase;letter-spacing:.08em;">Name</td>
-                <td style="padding:10px 0;border-bottom:1px solid #e7e5e4;font-size:14px;color:#1c1917;">${p.name}</td>
+                <td style="padding:10px 0;border-bottom:1px solid #e7e5e4;font-size:14px;color:#1c1917;">${escapeHtml(p.name)}</td>
               </tr>
               <tr>
                 <td style="padding:10px 0;border-bottom:1px solid #e7e5e4;font-size:12px;font-family:sans-serif;color:#78716c;text-transform:uppercase;letter-spacing:.08em;">Email</td>
-                <td style="padding:10px 0;border-bottom:1px solid #e7e5e4;font-size:14px;color:#1c1917;"><a href="mailto:${p.email}" style="color:#059669;text-decoration:none;">${p.email}</a></td>
+                <td style="padding:10px 0;border-bottom:1px solid #e7e5e4;font-size:14px;color:#1c1917;"><a href="mailto:${escapeHtml(p.email)}" style="color:#059669;text-decoration:none;">${escapeHtml(p.email)}</a></td>
               </tr>
               <tr>
                 <td style="padding:10px 0;border-bottom:1px solid #e7e5e4;font-size:12px;font-family:sans-serif;color:#78716c;text-transform:uppercase;letter-spacing:.08em;">Company</td>
-                <td style="padding:10px 0;border-bottom:1px solid #e7e5e4;font-size:14px;color:#1c1917;">${p.company || 'Not provided'}</td>
+                <td style="padding:10px 0;border-bottom:1px solid #e7e5e4;font-size:14px;color:#1c1917;">${escapeHtml(p.company || 'Not provided')}</td>
               </tr>
               <tr>
                 <td style="padding:10px 0;border-bottom:1px solid #e7e5e4;font-size:12px;font-family:sans-serif;color:#78716c;text-transform:uppercase;letter-spacing:.08em;">Interested In</td>
-                <td style="padding:10px 0;border-bottom:1px solid #e7e5e4;font-size:14px;color:#1c1917;">${p.service}</td>
+                <td style="padding:10px 0;border-bottom:1px solid #e7e5e4;font-size:14px;color:#1c1917;">${escapeHtml(p.service)}</td>
               </tr>
             </table>
             <div style="margin-top:24px;background:#fafaf9;border-left:3px solid #C9A44A;padding:16px 20px;border-radius:0 4px 4px 0;">
               <p style="margin:0 0 6px;font-size:11px;font-family:sans-serif;color:#78716c;text-transform:uppercase;letter-spacing:.08em;">Message</p>
-              <p style="margin:0;font-size:14px;color:#1c1917;line-height:1.6;">${p.message}</p>
+              <p style="margin:0;font-size:14px;color:#1c1917;line-height:1.6;">${escapeHtml(p.message)}</p>
             </div>
           </td>
         </tr>
@@ -77,13 +80,13 @@ function clientHtml(p: ContactEmailParams): string {
         </tr>
         <tr>
           <td style="padding:36px 40px;">
-            <p style="margin:0 0 8px;font-size:18px;color:#1c1917;">Hi ${p.name},</p>
+            <p style="margin:0 0 8px;font-size:18px;color:#1c1917;">Hi ${escapeHtml(p.name)},</p>
             <p style="margin:0 0 24px;font-size:15px;color:#57534e;line-height:1.6;">Thank you for reaching out. Your message has been received and I'll respond within one business day.</p>
 
             <div style="background:#fafaf9;border:1px solid #e7e5e4;border-radius:8px;padding:24px 28px;margin-bottom:28px;">
               <p style="margin:0 0 14px;font-size:11px;font-family:sans-serif;color:#78716c;text-transform:uppercase;letter-spacing:.12em;">Your Message</p>
-              <p style="margin:0 0 10px;font-size:13px;font-family:sans-serif;color:#78716c;">Subject: <span style="color:#1c1917;">${p.service}</span></p>
-              <p style="margin:0;font-size:14px;color:#44403c;line-height:1.6;">${p.message}</p>
+              <p style="margin:0 0 10px;font-size:13px;font-family:sans-serif;color:#78716c;">Subject: <span style="color:#1c1917;">${escapeHtml(p.service)}</span></p>
+              <p style="margin:0;font-size:14px;color:#44403c;line-height:1.6;">${escapeHtml(p.message)}</p>
             </div>
 
             <p style="margin:0 0 6px;font-size:14px;color:#57534e;line-height:1.6;">In the meantime, feel free to explore <a href="https://doxaandco.co" style="color:#059669;text-decoration:none;">doxaandco.co</a> or reach out directly at <a href="mailto:ename@doxaandco.co" style="color:#059669;text-decoration:none;">ename@doxaandco.co</a>.</p>
@@ -127,6 +130,16 @@ export default async function handler(req: Request): Promise<Response> {
     });
   }
 
+  if (!params || typeof params.name !== 'string' || !params.name.trim() ||
+      typeof params.email !== 'string' || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(params.email) ||
+      typeof params.service !== 'string' || !params.service.trim() ||
+      typeof params.message !== 'string' || !params.message.trim() ||
+      typeof params.company !== 'string' || Object.values(params).some(v => typeof v === 'string' && v.length > 10000)) {
+    return new Response(JSON.stringify({ error: 'Invalid contact details' }), {
+      status: 400, headers: { 'Content-Type': 'application/json' },
+    });
+  }
+
   const from = 'Doxa & Co <ename@doxaandco.co>';
 
   async function send(to: string, subject: string, html: string) {
@@ -144,11 +157,12 @@ export default async function handler(req: Request): Promise<Response> {
       `New inquiry: ${params.name} — ${params.service}`,
       staffHtml(params)
     );
-    await send(
-      params.email,
-      `Got your message — Doxa & Co`,
-      clientHtml(params)
-    );
+    // The inquiry was delivered even if the courtesy acknowledgement fails.
+    try {
+      await send(params.email, 'Got your message — Doxa & Co', clientHtml(params));
+    } catch {
+      console.warn('[send-contact-email] Courtesy acknowledgement failed');
+    }
     return new Response(JSON.stringify({ ok: true }), {
       status: 200, headers: { 'Content-Type': 'application/json' },
     });
