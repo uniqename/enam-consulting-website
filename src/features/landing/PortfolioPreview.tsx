@@ -21,7 +21,7 @@ export default function PortfolioPreview() {
           <Link to="/projects" className="doxa-text-link self-start md:self-end">View all projects <ArrowUpRight size={18}/></Link>
         </div>
         <div className="grid md:grid-cols-2 gap-x-12 gap-y-12">
-          {projects.map((p) => (
+          {projects.slice(0,2).map((p) => (
             <article key={p.slug} className="group flex flex-col gap-0 border-t border-stone-300 pt-6">
               {p.image && <div className="bg-[#F0EDE8] w-full aspect-[2.1/1] flex items-center justify-center px-12 py-10 mb-6 overflow-hidden"><img src={p.image} alt={p.name+' project logo'} className="max-w-[48%] max-h-full object-contain group-hover:scale-105 transition-transform duration-300" loading="lazy" /></div>}
               <div>
@@ -32,6 +32,18 @@ export default function PortfolioPreview() {
                 <Link to={'/work/'+p.slug} className="doxa-text-link mt-5">Explore project <ArrowUpRight size={16}/></Link>
               </div>
 
+            </article>
+          ))}
+        </div>
+        <div className="mt-14 border-t border-stone-300">
+          {projects.slice(2).map(p=>(
+            <article key={p.slug} className="grid sm:grid-cols-[0.65fr_1fr_auto] gap-4 lg:gap-10 items-center border-b border-stone-300 py-7">
+              <div className="flex items-center gap-4">
+                {p.image && <img src={p.image} alt="" loading="lazy" className="w-12 h-12 object-contain"/>}
+                <div><p className="doxa-eyebrow text-[#A07830]">{p.tag}</p><p className="text-sm font-semibold mt-2">{p.name}</p></div>
+              </div>
+              <div><h3 className="doxa-display text-3xl leading-tight">{p.title}</h3><p className="text-sm text-stone-600 mt-2">{p.desc}</p></div>
+              <Link to={'/work/'+p.slug} className="doxa-text-link whitespace-nowrap">Explore project <ArrowUpRight size={16}/></Link>
             </article>
           ))}
         </div>

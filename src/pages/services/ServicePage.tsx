@@ -8,7 +8,7 @@ import ClaritySprint from '../../features/landing/ClaritySprint';
 import EnterpriseFeature from '../../features/landing/EnterpriseFeature';
 
 export function EnterprisePage(){
-  return <div className="doxa-marketing pt-20"><EnterpriseFeature/><Services/><div className="doxa-section py-12"><Link className="doxa-text-link" to="/public-sector">Public-sector consulting <ArrowUpRight size={18}/></Link></div></div>;
+  return <div className="doxa-marketing pt-20"><EnterpriseFeature standalone/><Services/><div className="doxa-section py-12"><Link className="doxa-text-link" to="/public-sector">Public-sector consulting <ArrowUpRight size={18}/></Link></div></div>;
 }
 export function CampaignPage(){
   return <div className="doxa-marketing pt-20"><JanuaryCampaign/><div className="doxa-section py-16"><h2 className="doxa-display text-5xl">Start with clarity.</h2><p className="mt-4 max-w-2xl text-lg text-stone-600">Tell us where you want your business to go. We will discuss the right next step and confirm scope, availability and pricing before work begins.</p><Link to="/business-solutions" className="doxa-text-link mt-6">Explore business growth solutions <ArrowUpRight size={16}/></Link></div></div>;

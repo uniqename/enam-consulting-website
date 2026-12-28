@@ -92,7 +92,7 @@ const Navbar = () => {
           <div className="lg:hidden">
              <Link
               to="/booking"
-              className="px-4 py-2 rounded-full bg-stone-900 text-white text-xs font-semibold shadow-md"
+              className="px-4 py-2 bg-stone-900 text-white text-xs font-semibold"
             >
               Book Now
             </Link>
