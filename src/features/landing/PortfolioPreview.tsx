@@ -1,5 +1,7 @@
 import { Link } from 'react-router';
 import { ArrowUpRight } from 'lucide-react';
+import { ProjectVisual } from '../../components/editorial/EditorialVisual';
+import { projectVisuals } from '../../data/editorialVisuals';
 
 const projects = [
   { slug:'enterprise-grc', name:'Enterprise GRC transformation', tag:'Enterprise product leadership', title:'Transforming complex risk operations.', desc:'Financial services · Governance · Product strategy', image:'/assets/images/comerica.png' },
@@ -12,6 +14,8 @@ const projects = [
 ];
 
 export default function PortfolioPreview() {
+  const featured=projects.filter(p=>Boolean(projectVisuals[p.slug]));
+  const further=projects.filter(p=>!projectVisuals[p.slug]);
   return (
     <section id="portfolio" className="py-16 lg:py-24 bg-[#FAFAF9] border-t border-stone-200">
       <div className="doxa-section">
@@ -21,9 +25,9 @@ export default function PortfolioPreview() {
           <Link to="/projects" className="doxa-text-link self-start md:self-end">View all projects <ArrowUpRight size={18}/></Link>
         </div>
         <div className="grid md:grid-cols-2 gap-x-12 gap-y-12">
-          {projects.slice(0,2).map((p) => (
+          {featured.map((p) => (
             <article key={p.slug} className="group flex flex-col gap-0 border-t border-stone-300 pt-6">
-              {p.image && <div className="bg-[#F0EDE8] w-full aspect-[2.1/1] flex items-center justify-center px-12 py-10 mb-6 overflow-hidden"><img src={p.image} alt={p.name+' project logo'} className="max-w-[48%] max-h-full object-contain group-hover:scale-105 transition-transform duration-300" loading="lazy" /></div>}
+              <div className="mb-6"><ProjectVisual slug={p.slug}/></div>
               <div>
                 <p className="doxa-eyebrow text-[#A07830]">{p.tag}</p>
                 <p className="mt-4 text-sm font-semibold text-stone-800">{p.name}</p>
@@ -36,7 +40,7 @@ export default function PortfolioPreview() {
           ))}
         </div>
         <div className="mt-14 border-t border-stone-300">
-          {projects.slice(2).map(p=>(
+          {further.map(p=>(
             <article key={p.slug} className="grid sm:grid-cols-[0.65fr_1fr_auto] gap-4 lg:gap-10 items-center border-b border-stone-300 py-7">
               <div className="flex items-center gap-4">
                 {p.image && <img src={p.image} alt="" loading="lazy" className="w-12 h-12 object-contain"/>}

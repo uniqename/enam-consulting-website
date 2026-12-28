@@ -2,6 +2,8 @@ import { ArrowLeft, ArrowRight, Building2, CheckCircle2, Lightbulb, ListChecks, 
 import { useEffect } from "react";
 import { Link, useNavigate, useParams } from "react-router";
 import { allProjects } from "../../data/portFolioData";
+import { ProjectVisual } from "../../components/editorial/EditorialVisual";
+import { projectVisuals } from "../../data/editorialVisuals";
 
 const Casestudy = () => {
   const { slug } = useParams();
@@ -75,10 +77,9 @@ const Casestudy = () => {
           <div className="lg:col-span-8 space-y-16">
 
             {/* Cover image */}
-            <div className="rounded-2xl overflow-hidden bg-stone-100 border border-stone-200 aspect-video shadow-lg">
-              <img src={displayImage} alt={project.title}
-                className="w-full h-full object-cover hover:scale-105 transition-transform duration-700" />
-            </div>
+            {projectVisuals[project.slug] ? <ProjectVisual slug={project.slug} detail/> : <div className="rounded-2xl overflow-hidden bg-stone-100 border border-stone-200 aspect-video shadow-lg">
+              <img src={displayImage} alt={project.title} className="w-full h-full object-cover" />
+            </div>}
 
             {/* ── STAR format (PO case studies) ── */}
             {isStar ? (

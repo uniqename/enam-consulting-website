@@ -132,3 +132,18 @@ button:focus-visible {
 .doxa-text-link:hover { text-decoration:underline; text-underline-offset:4px; }
 .doxa-marketing section[id] { scroll-margin-top:96px; }
 .doxa-marketing a:focus-visible, .doxa-marketing button:focus-visible { outline:2px solid #A07830; outline-offset:4px; }
+
+/* Editorial assets are local, compressed, and only used in the marketing surfaces. */
+.doxa-device-field { min-width:0; display:flex; justify-content:center; align-items:center; gap:clamp(.6rem,2.7vw,1.6rem); padding:clamp(.8rem,2.2vw,1.5rem); background:#E6EBE1; aspect-ratio:16/10; overflow:hidden; }
+.doxa-device-field.doxa-device-beacon { background:#EAE3D6; }
+.doxa-device-field.doxa-device-faith { background:#EAE5ED; }
+.doxa-device { flex:0 1 24%; max-width:165px; min-width:0; border:1px solid #282824; padding:3px; background:#282824; border-radius:1rem; box-shadow:0 15px 30px rgba(28,25,23,.17); }
+.doxa-device-offset { transform:translateY(.65rem); }
+.doxa-device-detail { aspect-ratio:auto; min-height:0; padding:clamp(1.75rem,5vw,4.5rem) clamp(.6rem,4vw,3rem); gap:clamp(.45rem,3vw,2.5rem); }
+.doxa-device-detail .doxa-device { flex-basis:calc(80% / var(--screen-count)); max-width:225px; }
+@media(max-width:640px) { .doxa-device-field { aspect-ratio:4/3; gap:1rem; } .doxa-device { flex-basis:31%; } .doxa-device-detail { aspect-ratio:auto; gap:.5rem; } .doxa-device-detail .doxa-device { flex-basis:calc(95% / var(--screen-count)); } }
+
+.doxa-device-field.doxa-device-compact { aspect-ratio:auto; height:14rem; padding:.5rem; gap:.9rem; }
+.doxa-device-compact .doxa-device { flex:0 1 auto; width:auto; max-width:100px; height:100%; }
+.doxa-device-compact .doxa-device img { height:100%; width:auto; max-width:100%; object-fit:contain; margin-inline:auto; }
+.doxa-device-compact .doxa-device-offset { transform:none; }

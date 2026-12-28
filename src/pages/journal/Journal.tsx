@@ -1,10 +1,14 @@
 import { Link, useParams } from 'react-router';
 import { ArrowUpRight, ArrowLeft } from 'lucide-react';
 import { journalArticles } from '../../data/journal';
+import { editorialPhotos } from '../../data/editorialVisuals';
+import { EditorialPhotoPanel } from '../../components/editorial/EditorialVisual';
+const journalImages=[editorialPhotos.journal,editorialPhotos.digital,editorialPhotos.innovation];
 
 export function JournalCards() {
-  return <div className="grid gap-8 md:grid-cols-3">{journalArticles.map(a=>(
+  return <div className="grid gap-8 md:grid-cols-3">{journalArticles.map((a,i)=>(
     <article key={a.slug} className="border-t border-stone-300 pt-6 flex flex-col">
+      <EditorialPhotoPanel photo={journalImages[i]} imageClassName="aspect-[3/2]" className="mb-5"/>
       <p className="doxa-eyebrow text-[#A07830]">{a.category}</p>
       <h3 className="doxa-display text-3xl lg:text-4xl leading-tight mt-3">{a.title}</h3>
       <p className="text-stone-600 mt-3 mb-5 grow leading-relaxed">{a.summary}</p>
@@ -23,6 +27,7 @@ export default function Journal() {
   if (slug && !article) return <main className="doxa-section pt-32 pb-20"><h1 className="doxa-display text-5xl">Article not found</h1><Link to="/journal" className="doxa-text-link mt-5">Back to the Journal</Link></main>;
   if (article) return <article className="max-w-3xl mx-auto px-6 pt-32 pb-20">
     <Link to="/journal" className="doxa-text-link mb-8"><ArrowLeft size={16}/> The Doxa Journal</Link><p className="doxa-eyebrow text-[#A07830] mb-4">{article.category}</p><h1 className="doxa-display text-5xl md:text-7xl leading-[0.98] tracking-tight">{article.title}</h1>
+    <EditorialPhotoPanel photo={journalImages[journalArticles.indexOf(article)]} className="mt-8" imageClassName="aspect-[16/9]"/>
     <p className="my-8 text-xl text-stone-600 leading-relaxed">{article.summary}</p><div className="border-t border-stone-300 space-y-6 pt-8 text-lg leading-relaxed text-stone-700">{article.paragraphs.map(p=><p key={p}>{p}</p>)}</div>
     <Link to="/journal" className="doxa-text-link mt-10"><ArrowLeft size={16}/> More insights</Link>
   </article>;

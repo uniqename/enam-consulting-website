@@ -2,6 +2,8 @@ import { motion } from 'framer-motion';
 import { Link } from 'react-router'; // Ensure react-router-dom
 import { ArrowUpRight, Briefcase } from 'lucide-react';
 import type { Project } from '../../data/portFolioData';
+import { ProjectVisual } from '../../components/editorial/EditorialVisual';
+import { projectVisuals } from '../../data/editorialVisuals';
 
 
 
@@ -22,7 +24,7 @@ const ProjectCard = ({ project }: ProjectCardProps) => {
         <article className="h-full flex flex-col bg-white rounded-2xl overflow-hidden border border-stone-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
 
           <div className="relative h-56 bg-stone-100 overflow-hidden">
-             {project.image ? <img
+             {projectVisuals[project.slug] ? <ProjectVisual slug={project.slug} showCaption={false} compact/> : project.image ? <img
                src={project.image}
                alt={project.title}
                className="w-full h-full object-contain p-6 opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700"

@@ -1,5 +1,7 @@
 import { Link } from 'react-router';
 import { ArrowUpRight } from 'lucide-react';
+import { editorialPhotos } from '../../data/editorialVisuals';
+import { EditorialPhotoPanel } from '../../components/editorial/EditorialVisual';
 
 const solutions = [
   { title: 'Strategy & Growth', description: 'Business clarity, planning and operational improvement. Define the right priorities and turn them into a practical roadmap.', to: '/business-solutions', label: 'Explore strategy' },
@@ -17,6 +19,7 @@ export default function BusinessGrowth() {
           <h2 className="doxa-display text-5xl lg:text-7xl tracking-tight text-stone-900 leading-[0.98]">Better businesses are built intentionally.</h2>
           <p className="text-stone-600 leading-relaxed text-lg">Good strategy. Better systems. Stronger businesses. Practical solutions for organizations ready to grow.</p>
         </div>
+        <EditorialPhotoPanel photo={editorialPhotos.staircase} className="mb-10 lg:mb-12" imageClassName="aspect-[16/8] lg:aspect-[3.2/1] object-[center_55%]"/>
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-0 border-t border-stone-200">
           {solutions.map((service) => (
             <article key={service.title} className="group border-b border-stone-200 p-6 md:p-8 flex min-h-56 flex-col gap-4">

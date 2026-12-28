@@ -1,5 +1,7 @@
 import { Link } from 'react-router';
 import { ArrowUpRight } from 'lucide-react';
+import { editorialPhotos } from '../../data/editorialVisuals';
+import { PhotoCredit } from '../../components/editorial/EditorialVisual';
 
 const Hero = () => (
   <section id="hero" className="doxa-hero relative w-full bg-[#FAFAF9] pt-24 lg:pt-32 pb-14 lg:pb-20">
@@ -22,14 +24,14 @@ const Hero = () => (
           <div><dt className="doxa-display text-2xl text-stone-900">0→1</dt><dd className="text-xs">Product development</dd></div>
         </dl>
       </div>
-      <figure className="relative min-w-0">
-        <div className="bg-[#F0EDE8] p-3 sm:p-5 border border-[#A07830]/30">
-          <img src="/assets/images/enam-headshot.jpg" alt="Enam Egyir, founder and principal consultant of Doxa &amp; Co" className="block w-full aspect-[5/4] lg:aspect-[5/5.2] max-h-[590px] object-cover object-top" fetchPriority="high" />
-          <figcaption className="flex items-center justify-between gap-4 pt-4">
-            <div><span className="doxa-display text-2xl text-stone-900">Enam Egyir</span><p className="text-xs sm:text-sm text-stone-600">Founder &amp; Principal Consultant</p></div>
-            <img src="/assets/images/doxa-convergence-mark.svg" className="w-12 h-12 shrink-0" alt="" />
-          </figcaption>
+      <figure className="min-w-0">
+        <div className="bg-[#F0EDE8] p-2 sm:p-3 border border-[#A07830]/25">
+          <img src={editorialPhotos.meeting.src} alt={editorialPhotos.meeting.alt} className="block w-full aspect-[4/3] lg:aspect-[5/4] object-cover" fetchPriority="high" decoding="async" />
         </div>
+        <div className="border-b border-stone-300 flex flex-wrap justify-between gap-x-6 gap-y-2 pt-4 pb-3 text-sm text-stone-600">
+          <span>Strategy / Design / Technology</span><span>Ohio · Working globally</span>
+        </div>
+        <PhotoCredit photo={editorialPhotos.meeting} className="text-stone-500 mt-2" /><p className="text-[11px] text-stone-500 mt-1">Illustrative meeting space.</p>
       </figure>
         <dl className="mt-0 lg:hidden border-t border-stone-300 pt-5 flex flex-wrap justify-between gap-x-4 gap-y-4 text-stone-700">
           <div><dt className="doxa-display text-2xl text-stone-900">10+ years</dt><dd className="text-xs">Enterprise delivery</dd></div>
