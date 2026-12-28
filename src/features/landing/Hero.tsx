@@ -1,7 +1,7 @@
 import { Link } from 'react-router';
 import { ArrowUpRight } from 'lucide-react';
-import { editorialPhotos } from '../../data/editorialVisuals';
-import { PhotoCredit } from '../../components/editorial/EditorialVisual';
+import { editorialFilms } from '../../data/editorialFilms';
+import CinematicVisual, { FilmCredit } from '../../components/editorial/CinematicVisual';
 
 const Hero = () => (
   <section id="hero" className="doxa-hero relative w-full bg-[#FAFAF9] pt-24 lg:pt-32 pb-14 lg:pb-20">
@@ -26,12 +26,12 @@ const Hero = () => (
       </div>
       <figure className="min-w-0">
         <div className="bg-[#F0EDE8] p-2 sm:p-3 border border-[#A07830]/25">
-          <img src={editorialPhotos.meeting.src} alt={editorialPhotos.meeting.alt} className="block w-full aspect-[4/3] lg:aspect-[5/4] object-cover" fetchPriority="high" decoding="async" />
+          <CinematicVisual film={editorialFilms.arrival} className="w-full aspect-[4/3] lg:aspect-[5/4]" priority/>
         </div>
         <div className="border-b border-stone-300 flex flex-wrap justify-between gap-x-6 gap-y-2 pt-4 pb-3 text-sm text-stone-600">
           <span>Strategy / Design / Technology</span><span>Ohio · Working globally</span>
         </div>
-        <PhotoCredit photo={editorialPhotos.meeting} className="text-stone-500 mt-2" /><p className="text-[11px] text-stone-500 mt-1">Illustrative meeting space.</p>
+        <FilmCredit film={editorialFilms.arrival} className="text-stone-500 mt-2"/>
       </figure>
         <dl className="mt-0 lg:hidden border-t border-stone-300 pt-5 flex flex-wrap justify-between gap-x-4 gap-y-4 text-stone-700">
           <div><dt className="doxa-display text-2xl text-stone-900">10+ years</dt><dd className="text-xs">Enterprise delivery</dd></div>
