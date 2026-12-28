@@ -1,14 +1,9 @@
 import type { CSSProperties } from 'react';
 import { editorialPhotos, projectVisuals, type EditorialPhoto } from '../../data/editorialVisuals';
 
-export function PhotoCredit({photo, className=''}:{photo:EditorialPhoto;className?:string}){
-  return <figcaption className={`text-[11px] leading-relaxed ${className}`}>Editorial photography by <a href={photo.source} target="_blank" rel="noreferrer" className="underline decoration-current/40 hover:decoration-current underline-offset-2">{photo.credit}</a> on Unsplash.</figcaption>;
-}
-
-export function EditorialPhotoPanel({photo=editorialPhotos.meeting,className='',imageClassName='',priority=false,credit=true}:{photo?:EditorialPhoto;className?:string;imageClassName?:string;priority?:boolean;credit?:boolean}){
+export function EditorialPhotoPanel({photo=editorialPhotos.meeting,className='',imageClassName='',priority=false}:{photo?:EditorialPhoto;className?:string;imageClassName?:string;priority?:boolean}){
   return <figure className={`min-w-0 ${className}`}>
     <img src={photo.src} alt={photo.alt} className={`block w-full object-cover ${imageClassName}`} loading={priority?'eager':'lazy'} fetchPriority={priority?'high':'auto'} decoding="async"/>
-    {credit&&<PhotoCredit photo={photo} className="mt-2 text-stone-500"/>}
   </figure>;
 }
 
@@ -17,7 +12,7 @@ export function ProjectVisual({slug,detail=false,showCaption=true,compact=false}
   if(!v)return null;
   if(v.kind==='photo')return <figure className="min-w-0">
     <img className={`block w-full object-cover ${compact?'h-56':detail?'aspect-[16/9]':'aspect-[16/10]'}`} src={v.photo.src} alt={v.photo.alt} loading="lazy" decoding="async"/>
-    {showCaption&&<figcaption className="flex flex-wrap justify-between gap-2 mt-2 text-[11px] text-stone-500"><span>Illustrative workspace; not a client system.</span><a href={v.photo.source} target="_blank" rel="noreferrer" className="underline underline-offset-2">{v.photo.credit} / Unsplash</a></figcaption>}
+    {showCaption&&<figcaption className="mt-2 text-[11px] text-stone-500">Illustrative image, not a client system.</figcaption>}
   </figure>;
   const screens=detail?v.screens:v.screens.slice(0,2);
   return <figure className="min-w-0">

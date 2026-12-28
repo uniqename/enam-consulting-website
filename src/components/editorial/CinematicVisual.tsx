@@ -4,14 +4,6 @@ import type { EditorialFilm } from '../../data/editorialFilms';
 
 type MotionPreference = Navigator & { connection?: { saveData?: boolean } };
 
-export function FilmCredit({film, className=''}:{film:EditorialFilm;className?:string}){
-  return <figcaption className={`text-[11px] leading-relaxed ${className}`}>
-    Illustrative editorial footage · Mixkit. {film.credit.map((source, index)=>
-      <span key={source.url}>{index > 0 ? ' · ' : ''}<a href={source.url} target="_blank" rel="noreferrer" className="underline decoration-current/40 underline-offset-2">{source.label}</a></span>
-    )}
-  </figcaption>;
-}
-
 // Poster-first, muted, and viewport-aware: no video download for reduced-motion,
 // data-saving visitors, background tabs or offscreen panels; play remains opt-in.
 export default function CinematicVisual({film,className='',priority=false}:{film:EditorialFilm;className?:string;priority?:boolean}){

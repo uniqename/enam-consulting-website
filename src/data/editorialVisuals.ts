@@ -1,12 +1,12 @@
-// Original photographs used for editorial context; never presented as Doxa premises,
+// Original Doxa editorial art generated for this site; never presented as Doxa premises,
 // client systems or documentary records. See EDITORIAL_IMAGE_SOURCES.md.
 export const editorialPhotos = {
-  meeting: { src: '/assets/editorial/meeting.webp', alt: 'A contemporary meeting space with warm timber, a long table and natural daylight', credit: 'Neon Wang', source: 'https://unsplash.com/photos/modern-conference-room-with-long-wooden-table-and-chairs-rm3PeMyY2GU' },
-  staircase: { src: '/assets/editorial/stair-wood.webp', alt: 'Sculptural timber architecture with warm light tracing a curved staircase', credit: 'Declan Sun', source: 'https://unsplash.com/photos/modern-wooden-staircase-with-warm-ambient-lighting-J9NFc4iJmrA' },
-  structure: { src: '/assets/editorial/stair-concrete.webp', alt: 'Architectural lines and a concrete staircase with a warm wooden handrail', credit: 'Leon Jacobs', source: 'https://unsplash.com/photos/modern-curved-staircase-with-a-concrete-pillar-84XbZreMq2c' },
-  innovation: { src: '/assets/editorial/stair-light.webp', alt: 'Curved architectural forms illuminated by natural light and a warm accent', credit: 'Declan Sun', source: 'https://unsplash.com/photos/modern-curved-staircase-with-ambient-lighting-RNOShK006ZU' },
-  digital: { src: '/assets/editorial/digital.webp', alt: 'A laptop, smartphone and notebook arranged on a sunlit desk', credit: 'Jakub Żerdzicki', source: 'https://unsplash.com/photos/laptop-phone-and-notebook-on-a-wooden-desk-MCqZOgLkZVk' },
-  journal: { src: '/assets/editorial/journal.webp', alt: 'An open notebook, pen and coffee on a timber desk', credit: 'Kelly Sikkema', source: 'https://unsplash.com/photos/notebook-pen-headphones-and-coffee-on-a-wooden-desk-wl2qQ2JHMXA' },
+  meeting: { src: '/assets/editorial/doxa-meeting.webp', alt: 'A contemporary meeting space with warm timber, a long table and natural daylight' },
+  staircase: { src: '/assets/editorial/doxa-stair-wood.webp', alt: 'Sculptural timber architecture with warm light tracing a curved staircase' },
+  structure: { src: '/assets/editorial/doxa-stair-concrete.webp', alt: 'Architectural lines and a concrete staircase with a warm wooden handrail' },
+  innovation: { src: '/assets/editorial/doxa-stair-light.webp', alt: 'Curved architectural forms illuminated by natural light and a warm accent' },
+  digital: { src: '/assets/editorial/doxa-digital.webp', alt: 'A laptop, smartphone and notebook arranged on a sunlit desk' },
+  journal: { src: '/assets/editorial/doxa-journal.webp', alt: 'An open notebook, pen and coffee on a timber desk' },
 } as const;
 export type EditorialPhoto = typeof editorialPhotos[keyof typeof editorialPhotos];
 
