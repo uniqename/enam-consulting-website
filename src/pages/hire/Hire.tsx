@@ -11,8 +11,8 @@ const roles = [
 ];
 
 const credentials = [
-  { label: 'PMP® Certified', detail: 'Project Management Professional' },
-  { label: 'Certified Scrum Master', detail: 'CSM — Agile delivery' },
+  { label: 'Product Leadership', detail: 'Roadmap, delivery & stakeholder alignment' },
+  { label: 'Agile Delivery', detail: 'Sprint planning & backlog ownership' },
   { label: 'MS Data Science', detail: 'Analytics, ML fundamentals' },
   { label: '10+ Years PM', detail: 'Fortune 500 & startups' },
 ];

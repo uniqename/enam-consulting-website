@@ -11,23 +11,24 @@ interface DesktopNavProps {
     onNavigate: (item: NavItem) => void;
 }
 
-const DesktopNav = ({ isHomePage, dropdownLinks, directLinks, onNavigate }: DesktopNavProps) => {
+const DesktopNav = ({ dropdownLinks, directLinks, onNavigate }: DesktopNavProps) => {
     const [isHovered, setIsHovered] = useState(false);
 
     return (
-        <div className="flex items-center gap-6">
+        <div className="flex items-center gap-4 xl:gap-6">
 
-            {isHomePage ? (
+            {(
                 <div
                     className="relative"
                     onMouseEnter={() => setIsHovered(true)}
                     onMouseLeave={() => setIsHovered(false)}
+                    onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setIsHovered(false); }}
                 >
-                    <button
+                    <button type="button" aria-expanded={isHovered} onClick={() => setIsHovered(true)} onKeyDown={(event) => { if (event.key === "Escape") setIsHovered(false); }}
                         className={`flex items-center gap-1 text-sm font-medium transition-colors py-2 ${isHovered ? 'text-emerald-600' : 'text-stone-600'
                             }`}
                     >
-                        Home <ChevronDown size={14} className={`transition-transform ${isHovered ? 'rotate-180' : ''}`} />
+                        Company <ChevronDown size={14} className={`transition-transform ${isHovered ? 'rotate-180' : ''}`} />
                     </button>
 
                     <AnimatePresence>
@@ -38,12 +39,12 @@ const DesktopNav = ({ isHomePage, dropdownLinks, directLinks, onNavigate }: Desk
                                 exit={{ opacity: 0, y: 10 }}
                                 className="absolute top-full left-1/2 -translate-x-1/2 pt-4 w-40"
                             >
-                                <div className="bg-white rounded-xl shadow-xl border border-stone-100 overflow-hidden flex flex-col p-1">
+                                <div className="bg-white shadow-lg border border-stone-100 overflow-hidden flex flex-col p-1"><Link to="/" className="px-4 py-2 text-left text-sm text-stone-600 hover:bg-emerald-50" onClick={() => setIsHovered(false)}>Home</Link>
                                     {dropdownLinks.map((link) => (
-                                        <button
+                                        <button type="button"
                                             key={link.name}
-                                            onClick={() => onNavigate(link)}
-                                            className="px-4 py-2 text-left text-sm text-stone-600 hover:bg-emerald-50 hover:text-emerald-700 rounded-lg transition-colors"
+                                            onClick={() => { onNavigate(link); setIsHovered(false); }}
+                                            className="px-4 py-2 text-left text-sm text-stone-600 hover:bg-emerald-50 hover:text-emerald-700 transition-colors"
                                         >
                                             {link.name}
                                         </button>
@@ -53,14 +54,10 @@ const DesktopNav = ({ isHomePage, dropdownLinks, directLinks, onNavigate }: Desk
                         )}
                     </AnimatePresence>
                 </div>
-            ) : (
-                <Link to="/" className="text-sm font-medium text-stone-600 hover:text-emerald-600 transition-colors">
-                    Home
-                </Link>
             )}
 
 
-            <div className="flex items-center gap-6">
+            <div className="flex items-center gap-4 xl:gap-6">
                 {directLinks.map((link) => (
                     <button
                         key={link.name}
@@ -74,7 +71,7 @@ const DesktopNav = ({ isHomePage, dropdownLinks, directLinks, onNavigate }: Desk
 
             <Link
                 to="/booking"
-                className="ml-2 px-6 py-2.5 rounded-full bg-stone-900 text-white text-sm font-semibold hover:bg-emerald-600 transition-colors shadow-lg hover:shadow-xl hover:-translate-y-0.5 duration-200"
+                className="ml-2 px-6 py-2.5 bg-stone-900 text-white text-sm font-semibold hover:bg-emerald-600 transition-colors duration-200"
             >
                 Book Consultation
             </Link>

@@ -57,23 +57,23 @@
   <rect x="780" y="80" width="1" height="280" fill="rgba(255,255,255,0.07)"/>
 
   <!-- Right — certifications block -->
-  <text x="840" y="128" font-family="'Helvetica Neue', Arial, sans-serif" font-size="12" fill="rgba(255,255,255,0.35)" letter-spacing="3" font-weight="700">CREDENTIALS</text>
+  <text x="840" y="128" font-family="'Helvetica Neue', Arial, sans-serif" font-size="12" fill="rgba(255,255,255,0.35)" letter-spacing="3" font-weight="700">EXPERIENCE</text>
 
   <!-- Cert cards -->
   <rect x="840" y="144" width="320" height="52" rx="10" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
-  <text x="868" y="165" font-family="'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#ffffff" font-weight="700">PMP® Certified</text>
-  <text x="868" y="186" font-family="'Helvetica Neue', Arial, sans-serif" font-size="12" fill="rgba(255,255,255,0.4)">Project Management Professional</text>
+  <text x="868" y="165" font-family="'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#ffffff" font-weight="700">Product Leadership</text>
+  <text x="868" y="186" font-family="'Helvetica Neue', Arial, sans-serif" font-size="12" fill="rgba(255,255,255,0.4)">Enterprise delivery &amp; roadmaps</text>
 
   <rect x="840" y="208" width="320" height="52" rx="10" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
-  <text x="868" y="229" font-family="'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#ffffff" font-weight="700">Certified Scrum Master</text>
-  <text x="868" y="250" font-family="'Helvetica Neue', Arial, sans-serif" font-size="12" fill="rgba(255,255,255,0.4)">Agile Certified Practitioner</text>
+  <text x="868" y="229" font-family="'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#ffffff" font-weight="700">Agile Delivery</text>
+  <text x="868" y="250" font-family="'Helvetica Neue', Arial, sans-serif" font-size="12" fill="rgba(255,255,255,0.4)">Sprint planning &amp; backlog ownership</text>
 
   <rect x="840" y="272" width="320" height="52" rx="10" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
   <text x="868" y="293" font-family="'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#ffffff" font-weight="700">MS Data Science</text>
   <text x="868" y="314" font-family="'Helvetica Neue', Arial, sans-serif" font-size="12" fill="rgba(255,255,255,0.4)">Regis University, Denver CO</text>
 
   <rect x="840" y="336" width="320" height="52" rx="10" fill="rgba(5,150,105,0.1)" stroke="rgba(5,150,105,0.3)" stroke-width="1"/>
-  <text x="868" y="357" font-family="'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#10b981" font-weight="700">RSA Archer Certified</text>
+  <text x="868" y="357" font-family="'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#10b981" font-weight="700">RSA Archer Experience</text>
   <text x="868" y="378" font-family="'Helvetica Neue', Arial, sans-serif" font-size="12" fill="rgba(255,255,255,0.4)">GRC Platform Professional</text>
 
   <!-- Signature -->

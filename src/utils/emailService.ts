@@ -44,7 +44,7 @@ export async function sendBookingEmails(params: BookingEmailParams): Promise<voi
       '[emailService] Email not configured. ' +
       'Set RESEND_API_KEY and VITE_RESEND_CONFIGURED=true in Netlify env vars.'
     );
-    return;
+    throw new Error('Email relay is not configured');
   }
 
   const res = await fetch('/.netlify/functions/send-booking-email', {
@@ -53,8 +53,8 @@ export async function sendBookingEmails(params: BookingEmailParams): Promise<voi
     body: JSON.stringify(params),
   });
 
-  if (!res.ok) {
-    const body = await res.text().catch(() => '');
-    throw new Error(`Email relay failed (${res.status}): ${body}`);
+  const result = await res.json().catch(() => null);
+  if (!res.ok || result?.ok !== true) {
+    throw new Error(`Email relay did not confirm delivery (${res.status})`);
   }
 }

@@ -4,19 +4,20 @@ import { LineChart, Smartphone, ShieldCheck, CheckCircle2, ArrowRight, Code2, Bo
 
 const Services = () => {
   return (
-    <section id="services" className="py-24 bg-white w-full">
+    <section id="enterprise-service-details" className="py-24 bg-white w-full">
       <div className="w-full px-6 lg:px-16">
         <div className="text-center max-w-3xl mx-auto mb-20">
-          <h2 className="text-4xl lg:text-5xl font-bold text-stone-900 mb-6">Strategic Consulting Services</h2>
+          <p className="doxa-eyebrow text-[#A07830] mb-4">Our specialized expertise · Enterprise &amp; Advisory</p><h2 className="doxa-display text-5xl lg:text-7xl tracking-tight leading-[0.98] text-stone-900 mb-6">Focused expertise for complex challenges.</h2>
           <p className="text-stone-600 text-xl">
-            Built on 10+ years of Fortune 500 delivery. Calibrated for organizations that can't afford to get it wrong.
+            Choose the engagement that fits the scope of your transformation.
           </p>
         </div>
 
+        <div className="flex flex-wrap justify-center gap-x-6 gap-y-3 text-sm text-stone-600 border-y border-stone-200 py-5 mb-10">{["Product ownership","Enterprise GRC","Financial services","AI governance","Data & analytics","Fractional leadership"].map(s => <span key={s}>{s}</span>)}</div>
         {/* Top 3 services */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 xl:gap-12 mb-8">
-          <motion.div whileHover={{ y: -5 }} className="flex flex-col p-10 rounded-3xl bg-stone-50 border border-stone-100 hover:border-emerald-200 hover:shadow-xl transition-all">
-            <div className="w-14 h-14 bg-emerald-100 rounded-2xl flex items-center justify-center text-emerald-700 mb-8">
+          <motion.div whileHover={{ y: -5 }} className="flex flex-col p-10 bg-stone-50 border border-stone-100 hover:border-emerald-200  transition-all">
+            <div className="w-14 h-14 bg-[#F0EDE8] flex items-center justify-center text-emerald-700 mb-8">
               <LineChart size={28} />
             </div>
             <h3 className="text-2xl font-bold text-stone-900 mb-1">Enterprise GRC</h3>
@@ -34,9 +35,9 @@ const Services = () => {
             </Link>
           </motion.div>
 
-          <motion.div whileHover={{ y: -5 }} className="flex flex-col p-10 rounded-3xl bg-stone-900 text-white relative overflow-hidden shadow-2xl">
+          <motion.div whileHover={{ y: -5 }} className="flex flex-col p-10 bg-stone-900 text-white relative overflow-hidden ">
             <div className="absolute top-0 right-0 p-4 opacity-10"><Code2 size={150} /></div>
-            <div className="w-14 h-14 bg-emerald-600 rounded-2xl flex items-center justify-center text-white mb-8">
+            <div className="w-14 h-14 bg-[#203E34] flex items-center justify-center text-white mb-8">
               <Smartphone size={28} />
             </div>
             <h3 className="text-2xl font-bold text-white mb-1">MVP Development</h3>
@@ -54,8 +55,8 @@ const Services = () => {
             </Link>
           </motion.div>
 
-          <motion.div whileHover={{ y: -5 }} className="flex flex-col p-10 rounded-3xl bg-stone-50 border border-stone-100 hover:border-emerald-200 hover:shadow-xl transition-all">
-            <div className="w-14 h-14 bg-emerald-100 rounded-2xl flex items-center justify-center text-emerald-700 mb-8">
+          <motion.div whileHover={{ y: -5 }} className="flex flex-col p-10 bg-stone-50 border border-stone-100 hover:border-emerald-200  transition-all">
+            <div className="w-14 h-14 bg-[#F0EDE8] flex items-center justify-center text-emerald-700 mb-8">
               <ShieldCheck size={28} />
             </div>
             <h3 className="text-2xl font-bold text-stone-900 mb-1">Fractional PO</h3>
@@ -77,23 +78,20 @@ const Services = () => {
         {/* AI Advisory — full-width featured card */}
         <motion.div
           whileHover={{ y: -4 }}
-          className="relative overflow-hidden rounded-3xl border-2 border-amber-200 bg-gradient-to-br from-amber-50 via-white to-emerald-50 shadow-xl p-10 lg:p-14"
+          className="relative overflow-hidden border-2 border-amber-200 bg-gradient-to-br from-amber-50 via-white to-emerald-50 shadow-xl p-10 lg:p-14"
         >
           {/* Background decoration */}
           <div className="absolute top-0 right-0 opacity-5 pointer-events-none">
             <Bot size={320} />
           </div>
 
-          {/* NEW badge */}
-          <span className="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-700 text-xs font-bold tracking-wider uppercase mb-6">
-            New Service
-          </span>
+
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
 
             {/* Left: icon + title + description + edge */}
             <div className="lg:col-span-5 space-y-5">
-              <div className="w-14 h-14 bg-amber-100 rounded-2xl flex items-center justify-center text-amber-700">
+              <div className="w-14 h-14 bg-amber-100 flex items-center justify-center text-amber-700">
                 <Bot size={28} />
               </div>
               <div>
@@ -101,15 +99,15 @@ const Services = () => {
                 <p className="text-amber-700 text-sm font-bold mb-4">Audit from $3,500 · Build from $8,000 · Retainer from $5,500/mo</p>
               </div>
               <p className="text-stone-600 leading-relaxed text-lg">
-                78% of businesses say AI is a priority — but only 23% have ever done a formal assessment. Most consultants hand you a strategy deck and leave. I assess, then <em>build the actual solution</em> — no handoff gap, no tools your team won't use.
+                We assess your processes, data readiness and governance needs before building practical solutions. Our objective is technology that your team can use, oversee and improve.
               </p>
 
               {/* Competitive edge callouts */}
               <div className="space-y-2.5">
                 {[
-                  { label: 'Assessment + Implementation', sub: 'Most firms do one or the other. I do both.' },
-                  { label: 'GRC & Compliance Depth', sub: '10+ years Fortune 500 banking — I catch regulatory risk AI consultants miss.' },
-                  { label: 'Startup-ready pricing', sub: 'Big Four charges $35k–$100k. My entry point is $3,500.' },
+                  { label: 'Assessment + Implementation', sub: 'Strategy and practical implementation in one engagement.' },
+                  { label: 'GRC & Compliance Depth', sub: 'Enterprise financial services and GRC experience informs risk-aware implementation.' },
+                  { label: 'Startup-ready pricing', sub: 'Defined scope and entry points for different business needs.' },
                 ].map(edge => (
                   <div key={edge.label} className="flex items-start gap-3">
                     <TrendingUp size={15} className="text-amber-600 shrink-0 mt-0.5" />
@@ -121,7 +119,7 @@ const Services = () => {
                 ))}
               </div>
 
-              <Link to="/booking?type=ai" className="inline-flex items-center gap-2 bg-stone-900 hover:bg-amber-700 text-white font-bold px-6 py-3 rounded-xl transition-all duration-200 hover:scale-105">
+              <Link to="/booking?type=ai" className="inline-flex items-center gap-2 bg-stone-900 hover:bg-amber-700 text-white font-bold px-6 py-3 transition-all duration-200 hover:scale-105">
                 Start with an AI Audit <ArrowRight size={18} />
               </Link>
             </div>
@@ -129,7 +127,7 @@ const Services = () => {
             {/* Right: 3 service tiers */}
             <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-5">
 
-              <div className="bg-white rounded-2xl border border-stone-100 shadow-sm p-6 space-y-3">
+              <div className="bg-white border border-stone-100 shadow-sm p-6 space-y-3">
                 <div className="text-xs font-bold text-amber-600 uppercase tracking-wider">Tier 1</div>
                 <h4 className="font-bold text-stone-900 text-lg">AI Readiness Audit</h4>
                 <p className="text-stone-500 text-sm leading-relaxed">I map your operations, find the top 3–5 AI use cases, recommend the right tools, and deliver a 90-day action plan.</p>
@@ -146,7 +144,7 @@ const Services = () => {
                 </ul>
               </div>
 
-              <div className="bg-stone-900 rounded-2xl border border-stone-800 shadow-sm p-6 space-y-3">
+              <div className="bg-stone-900 border border-stone-800 shadow-sm p-6 space-y-3">
                 <div className="text-xs font-bold text-amber-400 uppercase tracking-wider">Tier 2</div>
                 <h4 className="font-bold text-white text-lg">AI Build & Deploy</h4>
                 <p className="text-stone-300 text-sm leading-relaxed">I build the actual solution — custom AI agents, automated workflows, analytics dashboards — and hand it off running.</p>
@@ -163,7 +161,7 @@ const Services = () => {
                 </ul>
               </div>
 
-              <div className="bg-white rounded-2xl border border-stone-100 shadow-sm p-6 space-y-3">
+              <div className="bg-white border border-stone-100 shadow-sm p-6 space-y-3">
                 <div className="text-xs font-bold text-amber-600 uppercase tracking-wider">Tier 3</div>
                 <h4 className="font-bold text-stone-900 text-lg">Fractional AI Officer</h4>
                 <p className="text-stone-500 text-sm leading-relaxed">Your on-call AI leader. I own your AI adoption strategy, manage vendors, train your team, and iterate month over month.</p>

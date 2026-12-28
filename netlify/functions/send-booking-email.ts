@@ -31,17 +31,11 @@ interface BookingEmailParams {
   clarityHubLink?: string; // Login link to their new ClarityHub account
 }
 
-function generateMeetLink(name: string, date: string): string {
-  const sanitized = `${name}-${date}`.toLowerCase().replace(/[^a-z0-9]/g, '-').substring(0, 20);
-  return `https://meet.google.com/meet/${sanitized}`;
-}
-
 function staffHtml(p: BookingEmailParams): string {
   const feeSection = p.fee
     ? `<strong>Session Fee:</strong> ${p.fee}${p.feeNote ? `<br><em>${p.feeNote}</em>` : ''}`
     : 'No session fee';
   const guestsList = p.guests.length ? p.guests.join(', ') : 'None';
-  const meetLink = generateMeetLink(p.name, p.meetingDate);
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -65,7 +59,7 @@ function staffHtml(p: BookingEmailParams): string {
             <!-- Google Meet Link -->
             <div style="background:#e0f2fe;border:2px solid #0284c7;border-radius:8px;padding:16px;margin-bottom:24px;text-align:center;">
               <p style="margin:0 0 10px;font-size:11px;font-family:sans-serif;color:#0c4a6e;text-transform:uppercase;letter-spacing:.08em;font-weight:600;">Meeting Room</p>
-              <p style="margin:0;font-size:12px;color:#0c4a6e;font-family:sans-serif;"><a href="${meetLink}" style="color:#0284c7;text-decoration:none;font-weight:600;">${meetLink}</a></p>
+              <p style="margin:0;font-size:12px;color:#0c4a6e;font-family:sans-serif;">Confirm the selected time and send the official Google Meet link.</p>
             </div>
 
             <table width="100%" cellpadding="0" cellspacing="0">
@@ -123,7 +117,6 @@ function staffHtml(p: BookingEmailParams): string {
 }
 
 function clientHtml(p: BookingEmailParams): string {
-  const meetLink = generateMeetLink(p.name, p.meetingDate);
   return `<!DOCTYPE html>
 <html lang="en">
 <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
@@ -135,14 +128,14 @@ function clientHtml(p: BookingEmailParams): string {
         <tr>
           <td style="background:#1c1917;padding:20px 40px;text-align:center;">
             <img src="https://doxaandco.co/doxa-logo.jpg" alt="Doxa & Co" style="max-width:180px;height:auto;margin:0 auto;display:block;" />
-            <p style="margin:12px 0 0;font-size:11px;color:#78716c;letter-spacing:.15em;text-transform:uppercase;">Booking Confirmed</p>
+            <p style="margin:12px 0 0;font-size:11px;color:#78716c;letter-spacing:.15em;text-transform:uppercase;">Meeting Request Received</p>
           </td>
         </tr>
         <!-- Body -->
         <tr>
           <td style="padding:36px 40px;">
             <p style="margin:0 0 8px;font-size:18px;color:#1c1917;">Hi ${p.name},</p>
-            <p style="margin:0 0 28px;font-size:15px;color:#57534e;line-height:1.6;">Your booking has been received. Here's a summary of what you've scheduled.</p>
+            <p style="margin:0 0 28px;font-size:15px;color:#57534e;line-height:1.6;">Your meeting request has been received. Your preferred time is subject to confirmation by Doxa &amp; Co.</p>
 
             <!-- Booking card -->
             <div style="background:#fafaf9;border:1px solid #e7e5e4;border-radius:8px;padding:24px 28px;margin-bottom:28px;">
@@ -154,9 +147,8 @@ function clientHtml(p: BookingEmailParams): string {
 
             <!-- Google Meet Link -->
             <div style="background:#ecfdf5;border:2px solid #059669;border-radius:8px;padding:24px;margin-bottom:28px;text-align:center;">
-              <p style="margin:0 0 12px;font-size:11px;font-family:sans-serif;color:#047857;text-transform:uppercase;letter-spacing:.08em;font-weight:600;">Join the Meeting</p>
-              <table cellpadding="0" cellspacing="0" width="100%"><tr><td style="text-align:center;"><a href="${meetLink}" style="display:inline-block;background:#059669;padding:14px 32px;color:#ffffff;text-decoration:none;font-weight:600;font-size:16px;font-family:sans-serif;border-radius:6px;">Open Google Meet</a></td></tr></table>
-              <p style="margin:12px 0 0;font-size:12px;color:#047857;font-family:sans-serif;">Or paste this link in your browser: <code style="background:#fff;padding:2px 6px;border-radius:3px;">${meetLink}</code></p>
+              <p style="margin:0 0 12px;font-size:11px;font-family:sans-serif;color:#047857;text-transform:uppercase;letter-spacing:.08em;font-weight:600;">Meeting link (use after confirmation)</p>
+              <p style="margin:12px 0 0;font-size:14px;color:#047857;font-family:sans-serif;">Doxa &amp; Co will share the official meeting link when your request is confirmed.</p>
             </div>
 
             ${p.agenda ? `<div style="margin-bottom:28px;">
@@ -259,14 +251,19 @@ export default async function handler(req: Request): Promise<Response> {
 
     // Client confirmation
     console.log(`[send-booking-email] Sending client confirmation to ${params.email}`);
-    const clientResult = await sendEmail(
-      params.email,
-      `Your booking with Doxa & Co is confirmed — ${params.meetingDate}`,
-      clientHtml(params)
-    );
-    console.log('[send-booking-email] Client email sent:', clientResult);
+    let clientId: string | undefined;
+    try {
+      const clientResult = await sendEmail(
+        params.email,
+        `Your meeting request with Doxa & Co was received — ${params.meetingDate}`,
+        clientHtml(params)
+      );
+      clientId = clientResult.id;
+    } catch {
+      console.warn('[send-booking-email] Courtesy acknowledgement failed');
+    }
 
-    return new Response(JSON.stringify({ ok: true, staffId: staffResult.id, clientId: clientResult.id }), {
+    return new Response(JSON.stringify({ ok: true, staffId: staffResult.id, clientId }), {
       status: 200,
       headers: { 'Content-Type': 'application/json' },
     });

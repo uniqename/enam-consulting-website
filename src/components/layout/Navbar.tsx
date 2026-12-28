@@ -24,24 +24,25 @@ const Navbar = () => {
 
   const dropdownLinks: NavItem[] = [
     { name: 'About', target: 'about', type: 'scroll' },
-    { name: 'Services', target: 'services', type: 'scroll' },
-    { name: 'Projects', target: 'portfolio', type: 'scroll' },
+    { name: 'Education', target: '/education', type: 'route' },
+    { name: 'Contact', target: 'contact', type: 'scroll' },
   ];
 
   const directLinks: NavItem[] = [
+    { name: 'Business Growth', target: '/business-solutions', type: 'route' },
+    { name: 'Enterprise & Advisory', target: '/enterprise-advisory', type: 'route' },
     { name: 'Projects', target: '/projects', type: 'route' },
-    { name: 'Education', target: '/education', type: 'route' },
+    { name: 'Journal', target: '/journal', type: 'route' },
   ];
 
-  const mobileLinks = [...dropdownLinks, ...directLinks];
+  const mobileLinks = [{ name: 'Home', target: '/', type: 'route' } as NavItem, ...directLinks, ...dropdownLinks];
 
   const handleNavigation = (item: NavItem) => {
     if (item.type === 'route') {
       navigate(item.target);
     } else {
       if (!isHomePage) {
-        navigate('/', { state: { scrollTo: item.target } });
-        setTimeout(() => scrollToElement(item.target), 100);
+        navigate('/#' + item.target);
       } else {
         scrollToElement(item.target);
       }
@@ -62,8 +63,8 @@ const Navbar = () => {
       <nav
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
           isScrolled
-            ? 'bg-white/90 backdrop-blur-md shadow-sm border-b border-stone-100 py-3'
-            : 'bg-transparent py-5'
+            ? 'bg-white/95 backdrop-blur-md shadow-sm border-b border-stone-100 py-1.5'
+            : 'bg-[#FAFAF9] border-b border-stone-200 py-1.5'
         }`}
       >
         <div className="w-full mx-auto px-6 lg:px-8 flex items-center justify-between">
@@ -73,13 +74,13 @@ const Navbar = () => {
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
           >
             <img
-              src="/assets/images/doxa-logo-horizontal.svg"
+              src="/assets/images/doxa-convergence-lockup.svg"
               alt="Doxa & Co"
-              className="h-9 w-auto"
+              className="h-14 sm:h-16 w-auto"
             />
           </Link>
 
-          <div className="hidden md:block">
+          <div className="hidden lg:block">
             <DesktopNav 
                 isHomePage={isHomePage} 
                 dropdownLinks={dropdownLinks} 
@@ -88,10 +89,10 @@ const Navbar = () => {
             />
           </div>
 
-          <div className="md:hidden">
+          <div className="lg:hidden">
              <Link
               to="/booking"
-              className="px-4 py-2 rounded-full bg-stone-900 text-white text-xs font-semibold shadow-md"
+              className="px-4 py-2 bg-stone-900 text-white text-xs font-semibold"
             >
               Book Now
             </Link>

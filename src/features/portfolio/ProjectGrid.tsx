@@ -9,6 +9,9 @@ const productOwnerSlugs = new Set([
   'faith-klinik',
   'enterprise-grc',
   'unified-risk-management',
+  'columbus-ewe-habobor',
+  'lending-well',
+  'mawuli',
 ]);
 
 interface ProjectGridProps {
