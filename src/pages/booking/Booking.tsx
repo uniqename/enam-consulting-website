@@ -382,35 +382,8 @@ const Booking = () => {
     const ics = generateICS({ date: selectedDate, slot: selectedSlot, title, name: form.name, email: form.email, guests: validGuests, description: desc, durationMinutes: selectedType.durationMinutes });
     downloadICS(ics, 'meeting-enam-egyir.ics');
 
-    // ── Create ClarityHub account from booking ────────────────────────────
-    let clarityHubLink = '';
-    try {
-      const clientRes = await fetch('/.netlify/functions/create-client-from-booking', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: form.name,
-          email: form.email,
-          company: form.company,
-          meetingType: selectedType.title,
-          meetingDate: dateStr,
-          meetingTime: `${selectedSlot} – ${endSlot} ET`,
-          fee: selectedType.fee,
-        }),
-      });
-
-      if (clientRes.ok) {
-        const data = await clientRes.json();
-        // Store for email reference
-        clarityHubLink = `https://doxaandco.co/clarityb/login?email=${encodeURIComponent(form.email)}&tempPassword=${encodeURIComponent(data.tempPassword || '')}`;
-        console.log('[booking] ClarityHub account created');
-      } else {
-        console.warn('[booking] Failed to create ClarityHub account:', await clientRes.text());
-      }
-    } catch (err) {
-      console.error('[booking] ClarityHub creation error:', err);
-      // Non-blocking — continue with booking even if ClarityHub creation fails
-    }
+    // Portal accounts are no longer created automatically from bookings (security containment).
+    // Access is set up by a manual follow-up email; no temporary password is generated or sent.
 
     // ── Add to Mailchimp for email nurture ──────────────────────────────
     try {
@@ -445,7 +418,6 @@ const Booking = () => {
               company: form.company,
               meetingType: selectedType.title,
               amount,
-              orgId: clarityHubLink ? new URL(clarityHubLink).searchParams.get('email') : undefined,
             }),
           });
 
@@ -480,7 +452,6 @@ const Booking = () => {
           fee:         selectedType.fee,
           feeNote:     selectedType.feeNote,
           guests:      validGuests,
-          clarityHubLink: clarityHubLink || undefined,
         });
         emailsSent = true;
         console.log('[booking] Emails sent successfully via Resend');
@@ -780,6 +751,10 @@ const Booking = () => {
                   <p>Enam will confirm the session fee ({selectedType.fee}) and payment details by email before the call. {selectedType.feeNote}</p>
                 </div>
               )}
+              <div className="bg-stone-50 border border-stone-200 rounded-2xl px-6 py-4 text-sm text-stone-700">
+                <p className="font-bold mb-0.5">Portal access</p>
+                <p>Your portal access is set up by a manual follow-up email from Enam. It is not sent automatically. If you have not heard within one business day, email ename@doxaandco.co.</p>
+              </div>
               <div className="bg-stone-50 rounded-2xl p-5 text-left space-y-3">
                 <p className="text-xs font-bold text-stone-400 uppercase tracking-wider">Meeting Summary</p>
                 <p className="font-semibold text-stone-800 text-sm leading-relaxed">{meetingTitle}</p>

@@ -16,7 +16,15 @@ interface ResetInput {
   newPassword: string;
 }
 
-export const handler: Handler = async (event) => {
+// SECURITY CONTAINMENT (2026-12-29): this endpoint was unauthenticated and is disabled.
+// The original implementation is kept below, unreachable, for the remediation review.
+export const handler: Handler = async () => ({
+  statusCode: 410,
+  headers: { "Content-Type": "application/json", "Cache-Control": "no-store" },
+  body: JSON.stringify({ error: "This endpoint is disabled." }),
+});
+
+const legacyUnusedHandler: Handler = async (event) => {
   if (event.httpMethod !== 'POST') {
     return {
       statusCode: 405,
